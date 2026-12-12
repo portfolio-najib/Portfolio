@@ -50,13 +50,13 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    @media (max-width: 1023px) {
+    @media (max-width: 767px) {
       #desktopNav {
         display: none !important;
       }
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       #mobileLiquidNav {
         display: none !important;
       }
@@ -82,9 +82,12 @@
     .nav-item {
       position: relative;
       z-index: 1;
-      padding: 6px 14px;
+      padding: 6px 11px;
       border-radius: 9999px;
       transition: color 0.25s ease;
+    }
+    @media (min-width: 1024px) {
+      .nav-item { padding: 6px 14px; }
     }
 
     .nav-item.is-active {
@@ -435,7 +438,7 @@
         <span>NAJIB</span>
       </a>
 
-      <nav id="desktopNav" class="hidden lg:flex nav-track text-[11px] font-bold tracking-[0.14em] text-zinc-300">
+      <nav id="desktopNav" class="hidden md:flex nav-track text-[11px] font-bold tracking-[0.14em] text-zinc-300">
         <span id="navGlassPill" class="nav-glass-pill" aria-hidden="true"></span>
         <a href="#experience" data-section="experience" class="nav-item hover:text-white">EXPERIENCE</a>
         <a href="#works" data-section="works" class="nav-item hover:text-white">WORKS</a>
@@ -457,10 +460,10 @@
   <main id="top" class="scroll-mt-16">
     <!-- Hero Section -->
     <section class="hero-bw min-h-0 sm:min-h-[calc(100vh-4rem)] flex items-center py-8 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 md:gap-10 items-center">
 
         <!-- Left: Intro & CTAs -->
-        <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
+        <div class="md:col-span-7 space-y-4 sm:space-y-6 text-center md:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-zinc-100">
             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-pulse"></span>
             <span id="heroRole">Graphic Designer &amp; Multimedia Creator</span>
@@ -470,11 +473,11 @@
             <span id="heroPrefix">HI, I'M</span> <span id="heroName" class="uppercase underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4 sm:underline-offset-8">MUHAMMED NAJIB</span>
           </h1>
 
-          <p id="heroBio" class="text-xs sm:text-base lg:text-lg text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <p id="heroBio" class="text-xs sm:text-base lg:text-lg text-zinc-300 max-w-xl mx-auto md:mx-0 leading-relaxed">
             Creative and versatile multimedia creator with freelance experience in graphic design, short-form video editing, promotional content development, and AI-assisted visual creation. Experienced in developing 3+ websites for clients.
           </p>
 
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2">
             <a href="#works"
               class="px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full font-extrabold text-[11px] sm:text-xs tracking-[0.14em] uppercase liquid-btn-primary">
               MY WORK
@@ -485,7 +488,7 @@
             </a>
           </div>
 
-          <div class="pt-2 sm:pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 text-[11px] sm:text-xs text-zinc-400 font-medium">
+          <div class="pt-2 sm:pt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5 text-[11px] sm:text-xs text-zinc-400 font-medium">
             <span>20+ Client Posters Delivered</span>
             <span class="hidden sm:inline">&bull;</span>
             <span>3+ Client Websites Built</span>
@@ -495,7 +498,7 @@
         </div>
 
         <!-- Right: Always B&W Portrait Card with Animated White Gradient Hover -->
-        <div class="lg:col-span-5 flex justify-center">
+        <div class="md:col-span-5 flex justify-center">
           <div class="portrait-stage relative w-full max-w-[250px] sm:max-w-[350px] lg:max-w-[390px]">
             <div id="portraitCard"
               class="portrait-card relative rounded-2xl sm:rounded-[2rem] bg-zinc-900 border border-white/25 p-3 sm:p-5 shadow-2xl shadow-black/60 select-none">
@@ -528,9 +531,9 @@
 
     <!-- WORK EXPERIENCE Section -->
     <section id="experience" class="scroll-mt-16 bg-white text-zinc-900 py-12 sm:py-20 lg:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
 
-        <div class="lg:col-span-5 space-y-6">
+        <div class="md:col-span-5 space-y-6">
           <div>
             <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Career</p>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Work Experience</h2>
@@ -549,7 +552,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-4 lg:pt-14">
+        <div class="md:col-span-7 space-y-4 md:pt-14">
           <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex items-start gap-3 sm:gap-4">
             <span class="w-9 h-9 rounded-full bg-black text-white text-xs font-extrabold flex items-center justify-center shrink-0">01</span>
             <div>
@@ -657,8 +660,8 @@
 
     <!-- EDUCATION & CERTIFICATION Section -->
     <section id="education" class="scroll-mt-16 bg-white text-zinc-900 py-12 sm:py-20 lg:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-7 space-y-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+        <div class="md:col-span-7 space-y-6">
           <div>
             <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Academic Background</p>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Education</h2>
@@ -689,7 +692,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-6">
+        <div class="md:col-span-5 space-y-6">
           <div>
             <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Credentials</p>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Certification</h2>
@@ -809,7 +812,7 @@
   </main>
 
   <!-- Mobile-Only Bottom Liquid Glass Navigation Bar (hidden on desktop lg+) -->
-  <nav id="mobileLiquidNav" aria-label="Mobile Bottom Navigation" class="lg:hidden mobile-liquid-nav">
+  <nav id="mobileLiquidNav" aria-label="Mobile Bottom Navigation" class="md:hidden mobile-liquid-nav">
     <div id="mobileGlassPill" class="mobile-liquid-pill" aria-hidden="true"></div>
     <div class="mobile-liquid-list">
       <a href="#top" data-msection="top" aria-label="Home" class="mliquid-item is-active">
@@ -833,7 +836,7 @@
     </div>
   </nav>
 
-  <footer class="bg-black text-zinc-400 pt-8 pb-24 lg:pb-8 text-center text-xs border-t border-white/10">
+  <footer class="bg-black text-zinc-400 pt-8 pb-24 md:pb-8 text-center text-xs border-t border-white/10">
     <div class="max-w-4xl mx-auto px-4 space-y-3">
       <p class="text-[11px] sm:text-xs text-zinc-300 font-medium">
         <span id="footerEmail">el.varith.najib.official@gmail.com</span> &bull; <span id="footerPhone">+91 8943423476</span>
@@ -882,7 +885,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 px-5 py-3 rounded-2xl bg-black text-white border border-white/20 text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 px-5 py-3 rounded-2xl bg-black text-white border border-white/20 text-xs font-bold shadow-xl"></div>
 
     <script>
     (function () {
