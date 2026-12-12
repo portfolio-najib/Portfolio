@@ -230,9 +230,8 @@
       animation: floatSlow 4s ease-in-out infinite;
     }
 
-    .poster-img-bw {
-      filter: grayscale(100%) contrast(1.06);
-      -webkit-filter: grayscale(100%) contrast(1.06);
+    .poster-img-color {
+      filter: none;
     }
 
     .poster-card-wrap:hover .poster-sheen {
@@ -870,7 +869,7 @@
       </button>
       <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-bold uppercase tracking-wider"></span>
       <h3 id="modalTitle" class="text-2xl font-black text-black"></h3>
-      <img id="modalPosterImg" src="" alt="" class="hidden w-full max-h-[50vh] object-contain rounded-2xl bg-zinc-900 poster-img-bw" />
+      <img id="modalPosterImg" src="" alt="" class="hidden w-full max-h-[50vh] object-contain rounded-2xl bg-zinc-900 poster-img-color" />
       <p id="modalDesc" class="text-sm text-zinc-600 leading-relaxed"></p>
       <div id="modalTags" class="flex flex-wrap gap-2 pt-2"></div>
       <div id="modalLinkWrap" class="pt-2 hidden">
@@ -1187,7 +1186,7 @@
             <article class="endless-card poster-card-wrap cursor-pointer" data-poster-id="${escapeHtml(p.id)}">
               <img src="${escapeHtml(p.image || FALLBACK_POSTER_IMG)}" alt="${escapeHtml(p.title)}" draggable="false"
                 onerror="this.onerror=null;this.src='${FALLBACK_POSTER_IMG}';"
-                class="poster-img-bw w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                class="poster-img-color w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
               <div class="poster-sheen pointer-events-none absolute -top-[20%] -left-[135%] w-[85%] h-[140%] skew-x-[-18deg]" style="background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,0.45) 50%,transparent 100%);"></div>
               <div class="endless-card-overlay">
                 <p class="text-xs sm:text-sm font-extrabold text-white leading-tight truncate">${escapeHtml(p.title)}</p>
