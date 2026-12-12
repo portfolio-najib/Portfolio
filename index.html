@@ -24,8 +24,31 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #09090b;
       color: #ffffff;
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
+    }
+
+    /* White Mouse Scroll Wheel Animation */
+    @keyframes mouseWheelScroll {
+      0% { transform: translateY(0); opacity: 1; height: 7px; }
+      45% { transform: translateY(11px); opacity: 0.9; height: 9px; }
+      75% { transform: translateY(14px); opacity: 0; height: 5px; }
+      80% { transform: translateY(0); opacity: 0; height: 7px; }
+      100% { transform: translateY(0); opacity: 1; height: 7px; }
+    }
+
+    @keyframes mouseShellBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .hero-mouse-wrap {
+      animation: mouseShellBob 2.4s ease-in-out infinite;
+    }
+
+    .hero-mouse-wheel {
+      transform-box: fill-box;
+      animation: mouseWheelScroll 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .hero-bw {
@@ -431,7 +454,7 @@
 <body class="antialiased selection:bg-white selection:text-black">
 
   <!-- Top Navigation (No dot after NAJIB + Sliding Liquid Glass Section Pill) -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-white/15">
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-white/15">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="font-extrabold tracking-tight text-lg sm:text-xl text-white flex items-center gap-2 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
@@ -457,9 +480,9 @@
     </div>
   </header>
 
-  <main id="top" class="scroll-mt-16">
+  <main id="top" class="scroll-mt-16 pt-16">
     <!-- Hero Section -->
-    <section class="hero-bw min-h-0 sm:min-h-[calc(100vh-4rem)] flex items-center py-8 sm:py-16">
+    <section class="hero-bw min-h-0 sm:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-8 sm:py-12">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 md:gap-10 items-center">
 
         <!-- Left: Intro & CTAs -->
@@ -527,6 +550,18 @@
         </div>
 
       </div>
+
+      <!-- White Mouse Scroll Animation at Bottom of Hero -->
+      <a href="#experience" aria-label="Scroll down to Work Experience"
+        class="hidden md:flex flex-col items-center gap-2 mt-8 mx-auto w-fit text-white/80 hover:text-white transition-opacity">
+        <div class="hero-mouse-wrap">
+          <svg width="26" height="42" viewBox="0 0 26 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="23" height="39" rx="11.5" stroke="#FFFFFF" stroke-width="2.2" />
+            <rect class="hero-mouse-wheel" x="11.25" y="9" width="3.5" height="7" rx="1.75" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold tracking-[0.22em] uppercase text-white/60">Scroll</span>
+      </a>
     </section>
 
     <!-- WORK EXPERIENCE Section -->
@@ -863,23 +898,41 @@
     </div>
   </footer>
 
-  <!-- Project / Poster Detail Modal -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white text-zinc-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 relative max-h-[90vh] overflow-y-auto">
+  <!-- Project / Poster Detail Modal (Sleek Split Showcase on Desktop) -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div id="modalCardBox" class="relative w-full max-w-lg md:max-w-4xl bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col md:grid md:grid-cols-12">
       <button id="closeProjectModal" type="button" aria-label="Close modal"
-        class="absolute top-5 right-5 w-8 h-8 rounded-full liquid-btn-light flex items-center justify-center font-bold cursor-pointer">
+        class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full liquid-btn flex items-center justify-center text-base font-bold cursor-pointer">
         &times;
       </button>
-      <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-bold uppercase tracking-wider"></span>
-      <h3 id="modalTitle" class="text-2xl font-black text-black"></h3>
-      <img id="modalPosterImg" src="" alt="" class="hidden w-full max-h-[50vh] object-contain rounded-2xl bg-zinc-900 poster-img-color" />
-      <p id="modalDesc" class="text-sm text-zinc-600 leading-relaxed"></p>
-      <div id="modalTags" class="flex flex-wrap gap-2 pt-2"></div>
-      <div id="modalLinkWrap" class="pt-2 hidden">
-        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
-          class="inline-block px-5 py-2.5 rounded-full liquid-btn-dark text-xs font-bold uppercase tracking-wider">
-          Open Live Project
-        </a>
+
+      <!-- Left: Visual Showcase Stage (shown for Posters) -->
+      <div id="modalImgStage" class="hidden md:col-span-7 bg-zinc-900/90 border-b md:border-b-0 md:border-r border-white/10 flex items-center justify-center p-4 sm:p-7 relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08) 0%, transparent 70%);"></div>
+        <img id="modalPosterImg" src="" alt="" class="relative z-10 max-h-[46vh] md:max-h-[72vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl poster-img-color" />
+      </div>
+
+      <!-- Right: Editorial Details Panel -->
+      <div id="modalInfoPanel" class="md:col-span-5 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-5 overflow-y-auto">
+        <div class="space-y-3.5 pr-8">
+          <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-zinc-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight"></h3>
+          <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+          <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-[11px] text-zinc-400">
+            <span class="block text-white font-semibold">Muhammed Najib</span>
+            <span>Portfolio Showcase</span>
+          </div>
+          <div id="modalLinkWrap" class="hidden">
+            <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-btn-primary text-xs font-extrabold uppercase tracking-wider">
+              Open Live Project &nearr;
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1279,11 +1332,18 @@
         document.getElementById('modalDesc').textContent = poster.desc || '';
         document.getElementById('modalTags').innerHTML = '';
         document.getElementById('modalLinkWrap').classList.add('hidden');
+        const stageEl = document.getElementById('modalImgStage');
+        const infoEl = document.getElementById('modalInfoPanel');
+        const boxEl = document.getElementById('modalCardBox');
         const imgEl = document.getElementById('modalPosterImg');
         imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_POSTER_IMG; };
         imgEl.src = poster.image || FALLBACK_POSTER_IMG;
         imgEl.alt = poster.title || 'Poster';
-        imgEl.classList.remove('hidden');
+        stageEl.classList.remove('hidden');
+        infoEl.classList.remove('md:col-span-12');
+        infoEl.classList.add('md:col-span-5');
+        boxEl.classList.remove('md:max-w-xl');
+        boxEl.classList.add('md:max-w-4xl');
         projectModal.classList.remove('hidden');
       });
 
@@ -1292,12 +1352,18 @@
         if (!btn) return;
         const proj = (state.projects || DEFAULT_PROJECTS).find((p) => p.id === btn.dataset.projectId);
         if (!proj) return;
-        document.getElementById('modalPosterImg').classList.add('hidden');
+        document.getElementById('modalImgStage').classList.add('hidden');
+        const infoEl = document.getElementById('modalInfoPanel');
+        const boxEl = document.getElementById('modalCardBox');
+        infoEl.classList.remove('md:col-span-5');
+        infoEl.classList.add('md:col-span-12');
+        boxEl.classList.remove('md:max-w-4xl');
+        boxEl.classList.add('md:max-w-xl');
         document.getElementById('modalCategory').textContent = proj.categoryLabel || 'Project';
         document.getElementById('modalTitle').textContent = proj.title || '';
         document.getElementById('modalDesc').textContent = proj.details || proj.summary || '';
         const tags = Array.isArray(proj.tags) ? proj.tags : [];
-        document.getElementById('modalTags').innerHTML = tags.map((t) => `<span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-semibold">${escapeHtml(t)}</span>`).join('');
+        document.getElementById('modalTags').innerHTML = tags.map((t) => `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-200 text-xs font-semibold">${escapeHtml(t)}</span>`).join('');
         const linkWrap = document.getElementById('modalLinkWrap'), linkEl = document.getElementById('modalLink');
         if (proj.url) { linkEl.href = proj.url; linkWrap.classList.remove('hidden'); }
         else { linkWrap.classList.add('hidden'); }
