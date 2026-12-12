@@ -321,6 +321,7 @@
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: pan-y;
     }
 
     .endless-track.is-dragging {
@@ -651,9 +652,9 @@
         </div>
 
         <div id="postersSectionWrap" class="space-y-5">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <h3 class="text-lg font-extrabold tracking-tight text-white">Graphic Design Posters</h3>
-            <span class="text-xs text-zinc-400">Drag or hover to pause &bull; Click to view</span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-white/10 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Graphic Design Posters</h3>
+            <span class="text-[10px] sm:text-xs text-zinc-400">Swipe or drag to slide &bull; Tap to view</span>
           </div>
           <div id="postersCarouselShell" class="endless-carousel-shell">
             <div class="endless-edge-left" aria-hidden="true"></div>
@@ -1240,7 +1241,7 @@
         } else {
           postersGridEl.innerHTML = loopPosters.map((p) => `
             <article class="endless-card poster-card-wrap cursor-pointer" data-poster-id="${escapeHtml(p.id)}">
-              <img src="${escapeHtml(p.image || FALLBACK_POSTER_IMG)}" alt="${escapeHtml(p.title)}" draggable="false"
+              <img src="${escapeHtml(p.image || FALLBACK_POSTER_IMG)}" alt="${escapeHtml(p.title)}" draggable="false" decoding="async"
                 onerror="this.onerror=null;this.src='${FALLBACK_POSTER_IMG}';"
                 class="poster-img-color w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
               <div class="poster-sheen pointer-events-none absolute -top-[20%] -left-[135%] w-[85%] h-[140%] skew-x-[-18deg]" style="background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,0.45) 50%,transparent 100%);"></div>
@@ -1525,24 +1526,33 @@
         requestAnimationFrame(animateTilt);
       }
 
-      // Endless Carousel Pro — Seamless Infinite Loop + Scroll-Speed Direction + Drag
+      // Endless Carousel Pro — Seamless Infinite Loop + Mobile Speed + Smooth Swipe/Drag
       const carouselShell = document.getElementById('postersCarouselShell');
       const postersTrack = document.getElementById('postersGrid');
+      const getBaseCarouselSpeed = () => (window.innerWidth < 768 ? 1.55 : 0.85);
       let carouselOffset = 0;
-      let carouselSpeed = 0.75;
-      let targetCarouselSpeed = 0.75;
+      let carouselSpeed = getBaseCarouselSpeed();
+      let targetCarouselSpeed = getBaseCarouselSpeed();
       let scrollBoost = 0;
       let isDraggingCarousel = false;
       let dragStartX = 0;
       let dragStartOffset = 0;
+      let lastDragX = 0;
+      let dragVelocity = 0;
       let dragMoved = false;
 
-      carouselShell.addEventListener('mouseenter', () => {
-        if (!isDraggingCarousel) targetCarouselSpeed = 0.18;
-      });
-      carouselShell.addEventListener('mouseleave', () => {
-        if (!isDraggingCarousel) targetCarouselSpeed = 0.75;
-      });
+      if (isFinePointer) {
+        carouselShell.addEventListener('mouseenter', () => {
+          if (!isDraggingCarousel) targetCarouselSpeed = 0.18;
+        });
+        carouselShell.addEventListener('mouseleave', () => {
+          if (!isDraggingCarousel) targetCarouselSpeed = getBaseCarouselSpeed();
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        if (!isDraggingCarousel) targetCarouselSpeed = getBaseCarouselSpeed();
+      }, { passive: true });
 
       carouselShell.addEventListener('wheel', (e) => {
         const dy = e.deltaY || 0;
@@ -1557,7 +1567,9 @@
         isDraggingCarousel = true;
         dragMoved = false;
         dragStartX = e.clientX;
+        lastDragX = e.clientX;
         dragStartOffset = carouselOffset;
+        dragVelocity = 0;
         targetCarouselSpeed = 0;
         scrollBoost = 0;
         postersTrack.classList.add('is-dragging');
@@ -1566,17 +1578,23 @@
       window.addEventListener('pointermove', (e) => {
         if (!isDraggingCarousel) return;
         const dx = e.clientX - dragStartX;
+        dragVelocity = lastDragX - e.clientX;
+        lastDragX = e.clientX;
         if (Math.abs(dx) > 6) dragMoved = true;
         carouselOffset = dragStartOffset - dx;
       }, { passive: true });
 
-      window.addEventListener('pointerup', () => {
+      function endCarouselDrag() {
         if (!isDraggingCarousel) return;
         isDraggingCarousel = false;
         postersTrack.classList.remove('is-dragging');
-        targetCarouselSpeed = 0.75;
+        scrollBoost = Math.max(-28, Math.min(28, dragVelocity * 0.85));
+        targetCarouselSpeed = getBaseCarouselSpeed();
         setTimeout(() => { dragMoved = false; }, 60);
-      });
+      }
+
+      window.addEventListener('pointerup', endCarouselDrag);
+      window.addEventListener('pointercancel', endCarouselDrag);
 
       postersTrack.addEventListener('click', (e) => {
         if (dragMoved) {
