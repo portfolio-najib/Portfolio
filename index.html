@@ -483,55 +483,55 @@
 
   <main id="top" class="scroll-mt-16 pt-16">
     <!-- Hero Section -->
-    <section class="hero-bw min-h-0 sm:min-h-[calc(100vh-4rem)] flex flex-col justify-center py-8 sm:py-12">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 md:gap-10 items-center">
+    <section class="hero-bw min-h-0 md:min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-5 pb-10 sm:py-10 md:py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 md:gap-10 items-center">
 
-        <!-- Left: Intro & CTAs -->
-        <div class="md:col-span-7 space-y-4 sm:space-y-6 text-center md:text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-zinc-100">
+        <!-- Left on Desktop / Second on Mobile: Intro & CTAs -->
+        <div class="order-2 md:order-1 md:col-span-7 space-y-3.5 sm:space-y-5 text-center md:text-left">
+          <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-white/20 text-[9px] sm:text-xs font-semibold tracking-wider uppercase text-zinc-100">
             <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-pulse"></span>
             <span id="heroRole">Graphic Designer &amp; Multimedia Creator</span>
           </div>
 
-          <h1 id="heroHeading" class="text-[1.75rem] sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] sm:leading-[1.08] text-white select-none">
-            <span id="heroPrefix">HI, I'M</span> <span id="heroName" class="uppercase underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4 sm:underline-offset-8">MUHAMMED NAJIB</span>
+          <h1 id="heroHeading" class="text-[1.45rem] sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] sm:leading-[1.08] text-white select-none">
+            <span id="heroPrefix" class="block sm:inline">HI, I'M</span> <span id="heroName" class="uppercase underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4 sm:underline-offset-8">MUHAMMED NAJIB</span>
           </h1>
 
-          <p id="heroBio" class="text-xs sm:text-base lg:text-lg text-zinc-300 max-w-xl mx-auto md:mx-0 leading-relaxed">
+          <p id="heroBio" class="text-[11.5px] sm:text-sm md:text-base lg:text-lg text-zinc-300 max-w-sm sm:max-w-xl mx-auto md:mx-0 leading-relaxed">
             Creative and versatile multimedia creator with freelance experience in graphic design, short-form video editing, promotional content development, and AI-assisted visual creation. Experienced in developing 3+ websites for clients.
           </p>
 
-          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-4 pt-1">
             <a href="#works"
-              class="px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full font-extrabold text-[11px] sm:text-xs tracking-[0.14em] uppercase liquid-btn-primary">
+              class="px-5 py-2 sm:px-7 sm:py-3.5 rounded-full font-extrabold text-[10.5px] sm:text-xs tracking-[0.14em] uppercase liquid-btn-primary">
               MY WORK
             </a>
             <a href="#contact"
-              class="px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full font-extrabold text-[11px] sm:text-xs tracking-[0.14em] uppercase liquid-btn">
+              class="px-5 py-2 sm:px-7 sm:py-3.5 rounded-full font-extrabold text-[10.5px] sm:text-xs tracking-[0.14em] uppercase liquid-btn">
               LET'S TALK
             </a>
           </div>
 
-          <div class="pt-2 sm:pt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5 text-[11px] sm:text-xs text-zinc-400 font-medium">
-            <span>20+ Client Posters Delivered</span>
-            <span class="hidden sm:inline">&bull;</span>
-            <span>3+ Client Websites Built</span>
-            <span class="hidden sm:inline">&bull;</span>
+          <div class="pt-1 sm:pt-3 flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 sm:gap-5 text-[10px] sm:text-xs text-zinc-400 font-medium">
+            <span>20+ Client Posters</span>
+            <span>&bull;</span>
+            <span>3+ Websites Built</span>
+            <span>&bull;</span>
             <span>CapCut &bull; Canva &bull; PixelLab</span>
           </div>
         </div>
 
-        <!-- Right: Always B&W Portrait Card with Animated White Gradient Hover -->
-        <div class="md:col-span-5 flex justify-center">
-          <div class="portrait-stage relative w-full max-w-[250px] sm:max-w-[350px] lg:max-w-[390px]">
+        <!-- Right on Desktop / First on Mobile: Compact Always-B&W Portrait Card -->
+        <div class="order-1 md:order-2 md:col-span-5 flex justify-center">
+          <div class="portrait-stage relative w-full max-w-[175px] sm:max-w-[240px] md:max-w-[350px] lg:max-w-[390px]">
             <div id="portraitCard"
-              class="portrait-card relative rounded-2xl sm:rounded-[2rem] bg-zinc-900 border border-white/25 p-3 sm:p-5 shadow-2xl shadow-black/60 select-none">
+              class="portrait-card relative rounded-2xl md:rounded-[2rem] bg-zinc-900 border border-white/25 p-2.5 sm:p-3.5 md:p-5 shadow-2xl shadow-black/60 select-none">
 
-              <div id="heroBadge" class="float-badge absolute -top-2.5 -right-2.5 sm:-top-3 sm:-right-3 z-20 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white text-black text-[9px] sm:text-[11px] font-extrabold tracking-wide shadow-md">
+              <div id="heroBadge" class="float-badge absolute -top-2 -right-2 sm:-top-3 sm:-right-3 z-20 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white text-black text-[8px] sm:text-[10px] md:text-[11px] font-extrabold tracking-wide shadow-md">
                 AVAILABLE FOR WORK
               </div>
 
-              <div class="rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-100 aspect-[4/5] relative shadow-inner">
+              <div class="rounded-xl md:rounded-2xl overflow-hidden bg-zinc-100 aspect-[4/5] relative shadow-inner">
                 <img
                   id="heroImage"
                   src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%2318181b'/%3E%3Ccircle cx='200' cy='190' r='64' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpath d='M95 430c0-66 47-112 105-112s105 46 105 112' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ctext x='200' y='468' text-anchor='middle' fill='%23a1a1aa' font-family='sans-serif' font-size='13' letter-spacing='3'%3EADD IMAGE IN ADMIN%3C/text%3E%3C/svg%3E"
@@ -542,9 +542,9 @@
                 <div class="portrait-hover-sheen" aria-hidden="true"></div>
               </div>
 
-              <div class="mt-2.5 sm:mt-4 flex items-center justify-between text-[11px] sm:text-xs text-zinc-300 px-1">
-                <span id="heroCardName" class="font-semibold tracking-wide">Muhammed Najib</span>
-                <span id="heroLocation" class="text-[10px] sm:text-[11px] text-zinc-400">Kerala, India</span>
+              <div class="mt-2 sm:mt-3 md:mt-4 flex items-center justify-between text-[9.5px] sm:text-[11px] md:text-xs text-zinc-300 px-0.5">
+                <span id="heroCardName" class="font-semibold tracking-wide truncate">Muhammed Najib</span>
+                <span id="heroLocation" class="text-[9px] sm:text-[10px] md:text-[11px] text-zinc-400 shrink-0">Kerala, India</span>
               </div>
             </div>
           </div>
