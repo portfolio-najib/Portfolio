@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,9 +14,31 @@
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen">
+  <!-- Firebase Admin Login Gate -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-zinc-950/95 backdrop-blur-md flex items-center justify-center p-4">
+    <form id="authLoginForm" class="w-full max-w-sm bg-zinc-900 border border-white/15 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl">
+      <div>
+        <p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-zinc-400">Firebase Security</p>
+        <h2 class="text-xl font-black text-white mt-1">Admin Sign In</h2>
+        <p class="text-xs text-zinc-400 mt-1">Sign in with your Firebase Authentication admin account to edit your live portfolio.</p>
+      </div>
+      <div>
+        <label for="authEmail" class="block text-[11px] font-bold uppercase text-zinc-400 mb-1.5">Admin Email</label>
+        <input id="authEmail" type="email" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-sm text-white focus:outline-none focus:border-white" />
+      </div>
+      <div>
+        <label for="authPassword" class="block text-[11px] font-bold uppercase text-zinc-400 mb-1.5">Password</label>
+        <input id="authPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/15 text-sm text-white focus:outline-none focus:border-white" />
+      </div>
+      <p id="authError" class="hidden text-xs font-semibold text-red-400"></p>
+      <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-full bg-white text-black text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:bg-zinc-200">
+        Sign In to Admin
+      </button>
+    </form>
+  </div>
   <header class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-md border-b border-white/15">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="/index.html" class="font-extrabold tracking-tight text-base sm:text-lg text-white flex items-center gap-2">
+      <a href="./index.html" class="font-extrabold tracking-tight text-base sm:text-lg text-white flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
         <span>NAJIB ADMIN</span>
       </a>
@@ -29,7 +50,9 @@
           Import
           <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
         </label>
-        <a href="/index.html" class="px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold hover:bg-zinc-200">
+        <span id="fbStatusBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-zinc-300">Connecting...</span>
+        <button id="signOutBtn" type="button" class="hidden px-3.5 py-2 rounded-full border border-white/20 text-[11px] font-bold text-zinc-200 hover:bg-white/10 cursor-pointer">Sign Out</button>
+        <a href="./index.html" class="px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold hover:bg-zinc-200">
           View Site &nearr;
         </a>
       </div>
@@ -98,7 +121,7 @@
           </button>
         </div>
         <div class="aspect-[4/5] max-w-[220px] mx-auto rounded-2xl overflow-hidden bg-zinc-950 border border-white/15">
-          <img id="admHeroPreview" src="portrait.jpg" alt="Hero portrait preview" class="bw-thumb w-full h-full object-cover object-top" />
+          <img id="admHeroPreview" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%2318181b'/%3E%3Ccircle cx='200' cy='190' r='64' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpath d='M95 430c0-66 47-112 105-112s105 46 105 112' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ctext x='200' y='468' text-anchor='middle' fill='%23a1a1aa' font-family='sans-serif' font-size='13' letter-spacing='3'%3EADD IMAGE IN ADMIN%3C/text%3E%3C/svg%3E" alt="Hero portrait preview" class="bw-thumb w-full h-full object-cover object-top" />
         </div>
         <div>
           <label for="admHeroImgUrl" class="block text-[11px] font-bold uppercase text-zinc-400 mb-1.5">Image URL</label>
@@ -299,7 +322,7 @@
           role: 'Graphic Designer & Multimedia Creator',
           name: 'MUHAMMED NAJIB',
           bio: 'Creative and versatile multimedia creator with freelance experience in graphic design, short-form video editing, promotional content development, and AI-assisted visual creation. Experienced in developing 3+ websites for clients.',
-          image: 'portrait.jpg',
+          image: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%2318181b'/%3E%3Ccircle cx='200' cy='190' r='64' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpath d='M95 430c0-66 47-112 105-112s105 46 105 112' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ctext x='200' y='468' text-anchor='middle' fill='%23a1a1aa' font-family='sans-serif' font-size='13' letter-spacing='3'%3EADD IMAGE IN ADMIN%3C/text%3E%3C/svg%3E",
           badge: 'AVAILABLE FOR WORK',
           location: 'Kerala, India'
         },
@@ -349,9 +372,26 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          showToast('Storage full: use image URLs or smaller photos');
+          showToast('Local storage full: use image URLs');
+        }
+        if (typeof window.__syncToFirebase === 'function') {
+          window.__syncToFirebase(state);
         }
       }
+      window.__getAdminState = () => state;
+      window.__applyAdminRemoteState = (remote) => {
+        if (!remote || typeof remote !== 'object') return;
+        state = {
+          hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
+          posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
+          websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
+          projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
+          contact: { ...DEFAULT_STATE.contact, ...(remote.contact || {}) }
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (typeof renderAll === 'function') renderAll();
+      };
+      window.__showAdminToast = (msg) => showToast(msg);
 
       function escapeHtml(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -482,7 +522,7 @@
         document.getElementById('admLocation').value = state.hero.location;
         document.getElementById('admBio').value = state.hero.bio;
         document.getElementById('admHeroImgUrl').value = state.hero.image.startsWith('data:') ? '' : state.hero.image;
-        document.getElementById('admHeroPreview').src = state.hero.image || 'portrait.jpg';
+        document.getElementById('admHeroPreview').src = state.hero.image || "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%2318181b'/%3E%3Ccircle cx='200' cy='190' r='64' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpath d='M95 430c0-66 47-112 105-112s105 46 105 112' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ctext x='200' y='468' text-anchor='middle' fill='%23a1a1aa' font-family='sans-serif' font-size='13' letter-spacing='3'%3EADD IMAGE IN ADMIN%3C/text%3E%3C/svg%3E";
 
         document.getElementById('posterCount').textContent = state.posters.length;
         document.getElementById('posterCountTab').textContent = state.posters.length;
@@ -763,6 +803,108 @@
       renderAll();
     })();
   </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4g7T8sQDJnfeEkdtaShqsCOQb8frOr7s",
+      authDomain: "my-portfolio-9108b.firebaseapp.com",
+      projectId: "my-portfolio-9108b",
+      storageBucket: "my-portfolio-9108b.firebasestorage.app",
+      messagingSenderId: "815642822029",
+      appId: "1:815642822029:web:283e953ddf8438cde629c4",
+      measurementId: "G-CPHDBGX93C"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const portfolioRef = doc(db, 'portfolio', 'main');
+
+    const authGate = document.getElementById('authGate');
+    const authLoginForm = document.getElementById('authLoginForm');
+    const authError = document.getElementById('authError');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const signOutBtn = document.getElementById('signOutBtn');
+    const fbStatusBadge = document.getElementById('fbStatusBadge');
+
+    let isSignedIn = false;
+
+    function setStatus(text, ok) {
+      if (!fbStatusBadge) return;
+      fbStatusBadge.textContent = text;
+      fbStatusBadge.className = ok
+        ? 'hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/30 text-[10px] font-bold text-white'
+        : 'hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-zinc-300';
+    }
+
+    window.__syncToFirebase = async function (data) {
+      if (!isSignedIn) return;
+      setStatus('Saving...', false);
+      try {
+        await setDoc(portfolioRef, data);
+        setStatus('Synced to Firebase', true);
+      } catch (err) {
+        setStatus('Sync Error', false);
+        if (typeof window.__showAdminToast === 'function') {
+          window.__showAdminToast('Firebase save failed: ' + (err && err.message ? err.message : 'Check rules/size'));
+        }
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        isSignedIn = true;
+        authGate.classList.add('hidden');
+        signOutBtn.classList.remove('hidden');
+        setStatus('Loading...', false);
+        try {
+          const snap = await getDoc(portfolioRef);
+          if (snap.exists()) {
+            window.__applyAdminRemoteState(snap.data());
+            setStatus('Synced to Firebase', true);
+          } else {
+            await setDoc(portfolioRef, window.__getAdminState());
+            setStatus('Initialized Firebase', true);
+          }
+        } catch (err) {
+          setStatus('Load Error', false);
+          if (typeof window.__showAdminToast === 'function') {
+            window.__showAdminToast('Firebase load error: ' + (err && err.message ? err.message : 'Check rules'));
+          }
+        }
+      } else {
+        isSignedIn = false;
+        authGate.classList.remove('hidden');
+        signOutBtn.classList.add('hidden');
+        setStatus('Signed Out', false);
+      }
+    });
+
+    authLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.classList.add('hidden');
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = 'Signing in...';
+      try {
+        const email = document.getElementById('authEmail').value.trim();
+        const pass = document.getElementById('authPassword').value;
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        authError.textContent = err && err.message ? err.message : 'Sign in failed';
+        authError.classList.remove('hidden');
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = 'Sign In to Admin';
+      }
+    });
+
+    signOutBtn.addEventListener('click', () => signOut(auth));
+  </script>
 </body>
 </html>
-```
