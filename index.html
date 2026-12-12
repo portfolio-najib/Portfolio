@@ -1535,6 +1535,21 @@
         requestAnimationFrame(animateEndlessCarousel);
       }
 
+      window.__applyRemotePortfolioState = function (remote) {
+        if (!remote || typeof remote !== 'object') return;
+        state = {
+          hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
+          posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
+          websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
+          projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
+          contact: { ...DEFAULT_CONTACT, ...(remote.contact || {}) }
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderHeroAndContact();
+        renderWorks();
+        renderProjects();
+      };
+
       renderHeroAndContact();
       renderWorks();
       renderProjects();
@@ -1543,6 +1558,37 @@
       requestAnimationFrame(animateEndlessCarousel);
       requestAnimationFrame(animateTilt);
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4g7T8sQDJnfeEkdtaShqsCOQb8frOr7s",
+      authDomain: "my-portfolio-9108b.firebaseapp.com",
+      projectId: "my-portfolio-9108b",
+      storageBucket: "my-portfolio-9108b.firebasestorage.app",
+      messagingSenderId: "815642822029",
+      appId: "1:815642822029:web:283e953ddf8438cde629c4",
+      measurementId: "G-CPHDBGX93C"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (e) {}
+      const db = getFirestore(app);
+      onSnapshot(doc(db, 'portfolio', 'main'), (snap) => {
+        if (snap.exists() && typeof window.__applyRemotePortfolioState === 'function') {
+          window.__applyRemotePortfolioState(snap.data());
+        }
+      }, (err) => {
+        console.warn('Firestore read error:', err && err.message);
+      });
+    } catch (err) {
+      console.warn('Firebase init error:', err && err.message);
+    }
   </script>
 </body>
 </html>
