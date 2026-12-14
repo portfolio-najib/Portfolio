@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Muhammed Najib Portfolio</title>
-  <link rel="icon" type="image/png" href="./Minimalist%20Letter%20Initial%20Logo%20(1).png" />
-  <link rel="apple-touch-icon" href="./Minimalist%20Letter%20Initial%20Logo%20(1).png" />
+  <link rel="icon" type="image/png" href="./posters/Minimalist%20Letter%20Initial%20Logo%20(1).png" />
+  <link rel="apple-touch-icon" href="./posters/Minimalist%20Letter%20Initial%20Logo%20(1).png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -462,6 +462,14 @@
       };
       window.__showAdminToast = (msg) => showToast(msg);
 
+      function normalizeExternalUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s || s === '#') return '';
+        if (/^(https?:\/\/|mailto:|tel:|\/\/)/i.test(s)) return s;
+        if (/^(\.\/|\/)/.test(s)) return s;
+        return 'https://' + s.replace(/^\/+/, '');
+      }
+
       function escapeHtml(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
@@ -742,7 +750,7 @@
           if (!item) return;
           item.title = card.querySelector('[data-wfield="title"]').value.trim() || item.title;
           item.category = card.querySelector('[data-wfield="category"]').value.trim() || item.category;
-          item.url = card.querySelector('[data-wfield="url"]').value.trim() || item.url;
+          item.url = normalizeExternalUrl(card.querySelector('[data-wfield="url"]').value) || item.url;
           item.summary = card.querySelector('[data-wfield="summary"]').value.trim();
         });
         saveState();
@@ -938,7 +946,7 @@
       document.getElementById('addWebsiteBtn').addEventListener('click', () => {
         const title = document.getElementById('admSiteTitle').value.trim();
         const category = document.getElementById('admSiteCat').value.trim() || 'Created Website';
-        const url = document.getElementById('admSiteUrl').value.trim();
+        const url = normalizeExternalUrl(document.getElementById('admSiteUrl').value);
         const summary = document.getElementById('admSiteSummary').value.trim() || 'Client website.';
         if (!title || !url) { showToast('Enter website name and URL'); return; }
         state.websites.unshift({ id: 'web-' + Date.now(), title, category, summary, url });
@@ -967,7 +975,7 @@
           if (!item || !card) return;
           item.title = card.querySelector('[data-wfield="title"]').value.trim() || item.title;
           item.category = card.querySelector('[data-wfield="category"]').value.trim() || item.category;
-          item.url = card.querySelector('[data-wfield="url"]').value.trim() || item.url;
+          item.url = normalizeExternalUrl(card.querySelector('[data-wfield="url"]').value) || item.url;
           item.summary = card.querySelector('[data-wfield="summary"]').value.trim();
           saveState();
           renderAll();
@@ -983,7 +991,7 @@
         const summary = document.getElementById('admProjSummary').value.trim();
         const details = document.getElementById('admProjDetails').value.trim() || summary;
         const tags = document.getElementById('admProjTags').value.split(',').map((t) => t.trim()).filter(Boolean);
-        const url = document.getElementById('admProjUrl').value.trim();
+        const url = normalizeExternalUrl(document.getElementById('admProjUrl').value);
         if (!title || !summary) { showToast('Enter project title and summary'); return; }
         state.projects.unshift({
           id: 'p-' + Date.now(),
