@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Muhammed Najib Portfolio</title>
-  <link rel="icon" type="image/png" href="./posters/Minimalist%20Letter%20Initial%20Logo%20(1).png" />
-  <link rel="apple-touch-icon" href="./posters/Minimalist%20Letter%20Initial%20Logo%20(1).png" />
+  <link rel="icon" type="image/png" href="./Minimalist%20Letter%20Initial%20Logo%20(1).png" />
+  <link rel="apple-touch-icon" href="./Minimalist%20Letter%20Initial%20Logo%20(1).png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -69,6 +69,7 @@
     <!-- Section Tabs -->
     <div class="flex flex-wrap gap-2" id="adminTabs">
       <button type="button" data-tab="hero" class="tab-btn px-3.5 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold cursor-pointer">Hero &amp; My Image</button>
+      <button type="button" data-tab="experience" class="tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-white border border-white/15 text-[11px] font-bold cursor-pointer">Experience (<span id="expCountTab">0</span>)</button>
       <button type="button" data-tab="posters" class="tab-btn px-3 py-1.5 rounded-full bg-white/10 text-white border border-white/15 text-[11px] font-bold cursor-pointer">Posters (<span id="posterCountTab">0</span>)</button>
       <button type="button" data-tab="websites" class="tab-btn px-3 py-1.5 rounded-full bg-white/10 text-white border border-white/15 text-[11px] font-bold cursor-pointer">Websites (<span id="websiteCountTab">0</span>)</button>
       <button type="button" data-tab="projects" class="tab-btn px-3 py-1.5 rounded-full bg-white/10 text-white border border-white/15 text-[11px] font-bold cursor-pointer">Projects (<span id="projectCountTab">0</span>)</button>
@@ -133,6 +134,63 @@
           </label>
         </div>
         <button id="saveHeroImageBtn" type="button" class="w-full py-2 rounded-full bg-white text-black text-[11px] font-extrabold uppercase tracking-wider cursor-pointer hover:bg-zinc-200">Save Hero Image to Index</button>
+      </div>
+    </section>
+
+    <!-- TAB: WORK EXPERIENCE -->
+    <section id="tab-experience" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-zinc-900 rounded-2xl border border-white/15 p-3.5 sm:p-5 space-y-3 h-fit">
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Add Work Experience Card</h2>
+          <div>
+            <label for="admExpPeriod" class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Period / Date</label>
+            <input id="admExpPeriod" type="text" placeholder="e.g. May 2026 – Present" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs text-white" />
+          </div>
+          <div>
+            <label for="admExpRole" class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Role / Title</label>
+            <input id="admExpRole" type="text" placeholder="e.g. Freelance Graphic Designer & Web Developer" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs text-white" />
+          </div>
+          <div>
+            <label for="admExpOrg" class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Clients / Organization Details</label>
+            <textarea id="admExpOrg" rows="2" placeholder="e.g. Al Misbah Holidays, Cognizia'26 & Kuppayam 3.0" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs text-white"></textarea>
+          </div>
+          <button id="addExpBtn" type="button" class="px-4 py-2 rounded-full bg-white text-black text-[11px] font-extrabold cursor-pointer">
+            + Add Experience Card
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-zinc-900 rounded-2xl border border-white/15 p-3.5 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Work Experience Cards (Black Cards)</h2>
+            <button id="saveAllExpBtn" type="button" class="px-4 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold uppercase tracking-wider cursor-pointer hover:bg-zinc-200">Save Experience to Index</button>
+          </div>
+          <div id="admExpList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-zinc-900 rounded-2xl border border-white/15 p-3.5 sm:p-5 space-y-3 h-fit">
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Add Experience Highlight (01–04)</h2>
+          <div>
+            <label for="admHlTitle" class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Highlight Title</label>
+            <input id="admHlTitle" type="text" placeholder="e.g. Client Website Development" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs text-white" />
+          </div>
+          <div>
+            <label for="admHlDesc" class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Description</label>
+            <textarea id="admHlDesc" rows="2" placeholder="Describe what you delivered..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-white/15 text-xs text-white"></textarea>
+          </div>
+          <button id="addHlBtn" type="button" class="px-4 py-2 rounded-full bg-white text-black text-[11px] font-extrabold cursor-pointer">
+            + Add Highlight
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-zinc-900 rounded-2xl border border-white/15 p-3.5 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Experience Highlights (01, 02, 03...)</h2>
+            <button id="saveAllHlBtn" type="button" class="px-4 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold uppercase tracking-wider cursor-pointer hover:bg-zinc-200">Save Highlights to Index</button>
+          </div>
+          <div id="admHlList" class="space-y-3"></div>
+        </div>
       </div>
     </section>
 
@@ -322,6 +380,17 @@
           badge: 'AVAILABLE FOR WORK',
           location: 'Kerala, India'
         },
+        experiences: [
+          { id: 'exp-1', period: 'May 2026 – Present', role: 'Freelance Graphic Designer & Web Developer', org: 'Al Misbah Holidays, Cognizia\'26, Kuppayam 3.0 & Thaiba Garden Group' },
+          { id: 'exp-2', period: '2025 – Present', role: 'Videographer & Short-Form Editor', org: 'Thaiba Garden Group of Institutions — 20+ Short & Highlight Videos' },
+          { id: 'exp-3', period: '2025 – Present', role: 'Frontend & 3D Web Developer', org: '4+ Live Client Websites (Admin & Student Portals, Event & Travel Sites)' }
+        ],
+        highlights: [
+          { id: 'hl-1', title: 'Client Poster & Campaign Design', desc: 'Designed and delivered 20+ posters and social media graphics for Al Misbah Holidays and client campaigns using Canva and PixelLab.' },
+          { id: 'hl-2', title: 'Client Website Development', desc: 'Built 4+ live websites including Kuppayam 3.0 (Admin & Student Portals), Al-Misbah Holidays, Cognizia\'26, and Sahityotsav\'26.' },
+          { id: 'hl-3', title: 'Videography & Highlight Editing', desc: 'Shot and edited 20+ short-form reels and highlight videos for Thaiba Garden Group of Institutions using CapCut.' },
+          { id: 'hl-4', title: 'AI-Assisted Visual Content', desc: 'Created AI-assisted images and promotional video content for client campaigns and a personal Instagram page.' }
+        ],
         posters: [
           { id: 'pos-1', title: 'Al Misbah Holidays Campaign', category: 'Promotional Poster', desc: 'Client promotional poster created with Canva & PixelLab for travel campaigns.', image: makeSvgPoster('AL MISBAH HOLIDAYS', 'Travel Campaign Poster', '01') },
           { id: 'pos-2', title: 'Social Media Graphics Series', category: 'Graphic Design', desc: 'High-contrast social media graphics from 20+ client poster deliveries.', image: makeSvgPoster('SOCIAL CAMPAIGN', 'Canva & PixelLab', '02') },
@@ -353,6 +422,8 @@
           const p = JSON.parse(raw);
           return {
             hero: { ...DEFAULT_STATE.hero, ...(p.hero || {}) },
+            experiences: Array.isArray(p.experiences) && p.experiences.length ? p.experiences : DEFAULT_STATE.experiences,
+            highlights: Array.isArray(p.highlights) && p.highlights.length ? p.highlights : DEFAULT_STATE.highlights,
             posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters,
             websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites,
             projects: Array.isArray(p.projects) ? p.projects : DEFAULT_STATE.projects,
@@ -379,6 +450,8 @@
         if (!remote || typeof remote !== 'object') return;
         state = {
           hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
+          experiences: Array.isArray(remote.experiences) && remote.experiences.length ? remote.experiences : state.experiences,
+          highlights: Array.isArray(remote.highlights) && remote.highlights.length ? remote.highlights : state.highlights,
           posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
           websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
           projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
@@ -520,58 +593,114 @@
         document.getElementById('admHeroImgUrl').value = state.hero.image.startsWith('data:') ? '' : state.hero.image;
         document.getElementById('admHeroPreview').src = state.hero.image || "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%2318181b'/%3E%3Ccircle cx='200' cy='190' r='64' fill='%23ffffff' fill-opacity='0.12'/%3E%3Cpath d='M95 430c0-66 47-112 105-112s105 46 105 112' fill='%23ffffff' fill-opacity='0.12'/%3E%3Ctext x='200' y='468' text-anchor='middle' fill='%23a1a1aa' font-family='sans-serif' font-size='13' letter-spacing='3'%3EADD IMAGE IN ADMIN%3C/text%3E%3C/svg%3E";
 
+        const exps = Array.isArray(state.experiences) ? state.experiences : [];
+        const hls = Array.isArray(state.highlights) ? state.highlights : [];
+        document.getElementById('expCountTab').textContent = exps.length;
         document.getElementById('posterCount').textContent = state.posters.length;
         document.getElementById('posterCountTab').textContent = state.posters.length;
         document.getElementById('websiteCountTab').textContent = state.websites.length;
         document.getElementById('projectCountTab').textContent = state.projects.length;
 
-        document.getElementById('admPostersList').innerHTML = state.posters.map((p) => `
-          <div class="p-4 rounded-2xl bg-zinc-950 border border-white/15 space-y-3" data-poster-card="${p.id}">
-            <div class="flex items-start gap-3">
-              <img src="${escapeHtml(p.image)}" alt="" class="w-14 h-18 object-cover rounded-xl bg-zinc-900 shrink-0 border border-white/10" />
-              <div class="flex-1 space-y-2 min-w-0">
-                <input type="text" value="${escapeHtml(p.title)}" data-pfield="title" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" placeholder="Title" />
-                <input type="text" value="${escapeHtml(p.category)}" data-pfield="category" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-200" placeholder="Category" />
+        document.getElementById('admExpList').innerHTML = exps.map((ex, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-white/15 space-y-2" data-exp-card="${ex.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase text-zinc-400">Card #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-arr="experiences" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Up">&uarr;</button>
+                <button type="button" data-move-arr="experiences" data-move-idx="${idx}" data-move-dir="1" ${idx === exps.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Down">&darr;</button>
+                <button type="button" data-del-exp="${ex.id}" class="px-2.5 py-1 rounded-lg border border-white/20 text-[10px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
               </div>
             </div>
-            <input type="text" value="${escapeHtml(p.desc)}" data-pfield="desc" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-300" placeholder="Description" />
-            <input type="url" value="${p.image.startsWith('data:') ? '' : escapeHtml(p.image)}" data-pfield="image" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-300" placeholder="Paste new Image URL (https://...)" />
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <label class="px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-bold text-zinc-200 hover:bg-white/10 cursor-pointer">
+            <input type="text" value="${escapeHtml(ex.period)}" data-efield="period" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] font-bold text-zinc-200" placeholder="Period" />
+            <input type="text" value="${escapeHtml(ex.role)}" data-efield="role" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" placeholder="Role / Title" />
+            <input type="text" value="${escapeHtml(ex.org)}" data-efield="org" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Clients / Details" />
+          </div>
+        `).join('');
+
+        document.getElementById('admHlList').innerHTML = hls.map((hl, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-white/15 space-y-2" data-hl-card="${hl.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase text-zinc-400">Highlight ${String(idx + 1).padStart(2, '0')}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-arr="highlights" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Up">&uarr;</button>
+                <button type="button" data-move-arr="highlights" data-move-idx="${idx}" data-move-dir="1" ${idx === hls.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Down">&darr;</button>
+                <button type="button" data-del-hl="${hl.id}" class="px-2.5 py-1 rounded-lg border border-white/20 text-[10px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
+              </div>
+            </div>
+            <input type="text" value="${escapeHtml(hl.title)}" data-hfield="title" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" placeholder="Title" />
+            <input type="text" value="${escapeHtml(hl.desc)}" data-hfield="desc" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Description" />
+          </div>
+        `).join('');
+
+        document.getElementById('admPostersList').innerHTML = state.posters.map((p, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-white/15 space-y-2.5" data-poster-card="${p.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase text-zinc-400">Poster #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-arr="posters" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Up">&uarr;</button>
+                <button type="button" data-move-arr="posters" data-move-idx="${idx}" data-move-dir="1" ${idx === state.posters.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Down">&darr;</button>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <img src="${escapeHtml(p.image)}" alt="" class="w-14 h-18 object-cover rounded-xl bg-zinc-900 shrink-0 border border-white/10" />
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <input type="text" value="${escapeHtml(p.title)}" data-pfield="title" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" placeholder="Title" />
+                <input type="text" value="${escapeHtml(p.category)}" data-pfield="category" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-200" placeholder="Category" />
+              </div>
+            </div>
+            <input type="text" value="${escapeHtml(p.desc)}" data-pfield="desc" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Description" />
+            <input type="url" value="${p.image.startsWith('data:') ? '' : escapeHtml(p.image)}" data-pfield="image" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Paste new Image URL (https://...)" />
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <label class="px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-bold text-zinc-200 hover:bg-white/10 cursor-pointer">
                 Upload File
                 <input type="file" accept="image/*" data-replace-poster="${p.id}" class="hidden" />
               </label>
-              <div class="flex items-center gap-2">
-                <button type="button" data-save-poster="${p.id}" class="px-3.5 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold cursor-pointer">Save</button>
-                <button type="button" data-del-poster="${p.id}" class="px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-save-poster="${p.id}" class="px-3 py-1 rounded-full bg-white text-black text-[10px] font-extrabold cursor-pointer">Save</button>
+                <button type="button" data-del-poster="${p.id}" class="px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
               </div>
             </div>
           </div>
         `).join('');
 
-        document.getElementById('admWebsitesList').innerHTML = state.websites.map((w) => `
-          <div class="p-4 rounded-2xl bg-zinc-950 border border-white/15 space-y-2.5" data-web-card="${w.id}">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" value="${escapeHtml(w.title)}" data-wfield="title" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" />
-              <input type="text" value="${escapeHtml(w.category)}" data-wfield="category" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-300" />
+        document.getElementById('admWebsitesList').innerHTML = state.websites.map((w, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-white/15 space-y-2" data-web-card="${w.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase text-zinc-400">Website #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-arr="websites" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Up">&uarr;</button>
+                <button type="button" data-move-arr="websites" data-move-idx="${idx}" data-move-dir="1" ${idx === state.websites.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Down">&darr;</button>
+              </div>
             </div>
-            <input type="url" value="${escapeHtml(w.url)}" data-wfield="url" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-300" />
-            <input type="text" value="${escapeHtml(w.summary)}" data-wfield="summary" class="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs text-zinc-300" />
-            <div class="flex justify-end gap-2">
-              <button type="button" data-save-website="${w.id}" class="px-3.5 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold cursor-pointer">Save</button>
-              <button type="button" data-del-website="${w.id}" class="px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${escapeHtml(w.title)}" data-wfield="title" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" />
+              <input type="text" value="${escapeHtml(w.category)}" data-wfield="category" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" />
+            </div>
+            <input type="url" value="${escapeHtml(w.url)}" data-wfield="url" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" />
+            <input type="text" value="${escapeHtml(w.summary)}" data-wfield="summary" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" />
+            <div class="flex justify-end gap-1.5">
+              <button type="button" data-save-website="${w.id}" class="px-3 py-1 rounded-full bg-white text-black text-[10px] font-extrabold cursor-pointer">Save</button>
+              <button type="button" data-del-website="${w.id}" class="px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
             </div>
           </div>
         `).join('');
 
-        document.getElementById('admProjectsList').innerHTML = state.projects.map((pr) => `
-          <div class="p-4 rounded-2xl bg-zinc-950 border border-white/15 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">${escapeHtml(pr.categoryLabel)}</span>
-              <p class="text-sm font-bold text-white truncate">${escapeHtml(pr.title)}</p>
-              <p class="text-xs text-zinc-400 truncate">${escapeHtml(pr.summary)}</p>
+        document.getElementById('admProjectsList').innerHTML = state.projects.map((pr, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-950 border border-white/15 space-y-2" data-proj-card="${pr.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Project #${idx + 1} &bull; ${escapeHtml(pr.categoryLabel)}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" data-move-arr="projects" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Up">&uarr;</button>
+                <button type="button" data-move-arr="projects" data-move-idx="${idx}" data-move-dir="1" ${idx === state.projects.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-white/15 text-[10px] font-bold text-zinc-200 hover:bg-white/10 disabled:opacity-30 cursor-pointer" title="Move Down">&darr;</button>
+                <button type="button" data-del-project="${pr.id}" class="px-2.5 py-1 rounded-lg border border-white/20 text-[10px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">Delete</button>
+              </div>
             </div>
-            <button type="button" data-del-project="${pr.id}" class="px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-bold text-zinc-300 hover:bg-white/10 cursor-pointer shrink-0">Delete</button>
+            <input type="text" value="${escapeHtml(pr.title)}" data-prfield="title" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-bold text-white" placeholder="Title" />
+            <input type="text" value="${escapeHtml(pr.summary)}" data-prfield="summary" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Summary" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${escapeHtml((pr.tags || []).join(', '))}" data-prfield="tags" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Tags (comma separated)" />
+              <input type="url" value="${escapeHtml(pr.url || '')}" data-prfield="url" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] text-zinc-300" placeholder="Optional Live URL" />
+            </div>
           </div>
         `).join('');
 
@@ -622,9 +751,110 @@
       });
 
       document.getElementById('saveAllProjectsBtn').addEventListener('click', () => {
+        document.querySelectorAll('[data-proj-card]').forEach((card) => {
+          const item = (state.projects || []).find((x) => x.id === card.dataset.projCard);
+          if (!item) return;
+          item.title = card.querySelector('[data-prfield="title"]').value.trim() || item.title;
+          item.summary = card.querySelector('[data-prfield="summary"]').value.trim();
+          const tagsRaw = card.querySelector('[data-prfield="tags"]').value;
+          item.tags = tagsRaw.split(',').map((t) => t.trim()).filter(Boolean);
+          item.url = card.querySelector('[data-prfield="url"]').value.trim();
+        });
         saveState();
+        renderAll();
         showToast('All projects saved to index');
       });
+      // Universal Move Up / Move Down handler for Experiences, Highlights, Posters, Websites, Projects
+      document.addEventListener('click', (e) => {
+        const mv = e.target.closest('[data-move-arr]');
+        if (!mv) return;
+        const arrName = mv.dataset.moveArr;
+        const idx = parseInt(mv.dataset.moveIdx, 10);
+        const dir = parseInt(mv.dataset.moveDir, 10);
+        const arr = state[arrName];
+        if (!Array.isArray(arr)) return;
+        const nextIdx = idx + dir;
+        if (nextIdx < 0 || nextIdx >= arr.length) return;
+        const tmp = arr[idx];
+        arr[idx] = arr[nextIdx];
+        arr[nextIdx] = tmp;
+        saveState();
+        renderAll();
+        showToast('Order updated');
+      });
+
+      // Experience Cards & Highlights
+      document.getElementById('addExpBtn').addEventListener('click', () => {
+        const period = document.getElementById('admExpPeriod').value.trim() || '2026 – Present';
+        const role = document.getElementById('admExpRole').value.trim();
+        const org = document.getElementById('admExpOrg').value.trim();
+        if (!role) { showToast('Enter role / title'); return; }
+        state.experiences = state.experiences || [];
+        state.experiences.push({ id: 'exp-' + Date.now(), period, role, org });
+        saveState();
+        renderAll();
+        document.getElementById('admExpPeriod').value = '';
+        document.getElementById('admExpRole').value = '';
+        document.getElementById('admExpOrg').value = '';
+        showToast('Experience card added');
+      });
+
+      document.getElementById('admExpList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-exp]');
+        if (!del) return;
+        state.experiences = (state.experiences || []).filter((x) => x.id !== del.dataset.delExp);
+        saveState();
+        renderAll();
+        showToast('Experience card removed');
+      });
+
+      document.getElementById('saveAllExpBtn').addEventListener('click', () => {
+        document.querySelectorAll('[data-exp-card]').forEach((card) => {
+          const item = (state.experiences || []).find((x) => x.id === card.dataset.expCard);
+          if (!item) return;
+          item.period = card.querySelector('[data-efield="period"]').value.trim() || item.period;
+          item.role = card.querySelector('[data-efield="role"]').value.trim() || item.role;
+          item.org = card.querySelector('[data-efield="org"]').value.trim();
+        });
+        saveState();
+        renderAll();
+        showToast('Work experience saved to index');
+      });
+
+      document.getElementById('addHlBtn').addEventListener('click', () => {
+        const title = document.getElementById('admHlTitle').value.trim();
+        const desc = document.getElementById('admHlDesc').value.trim();
+        if (!title) { showToast('Enter highlight title'); return; }
+        state.highlights = state.highlights || [];
+        state.highlights.push({ id: 'hl-' + Date.now(), title, desc });
+        saveState();
+        renderAll();
+        document.getElementById('admHlTitle').value = '';
+        document.getElementById('admHlDesc').value = '';
+        showToast('Highlight added');
+      });
+
+      document.getElementById('admHlList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-hl]');
+        if (!del) return;
+        state.highlights = (state.highlights || []).filter((x) => x.id !== del.dataset.delHl);
+        saveState();
+        renderAll();
+        showToast('Highlight removed');
+      });
+
+      document.getElementById('saveAllHlBtn').addEventListener('click', () => {
+        document.querySelectorAll('[data-hl-card]').forEach((card) => {
+          const item = (state.highlights || []).find((x) => x.id === card.dataset.hlCard);
+          if (!item) return;
+          item.title = card.querySelector('[data-hfield="title"]').value.trim() || item.title;
+          item.desc = card.querySelector('[data-hfield="desc"]').value.trim();
+        });
+        saveState();
+        renderAll();
+        showToast('Highlights saved to index');
+      });
+
 
       // Hero Actions
       document.getElementById('saveHeroBtn').addEventListener('click', () => {
