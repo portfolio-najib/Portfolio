@@ -188,42 +188,36 @@
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 Work Experience
               </span>
-              <span id="expCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="posters" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                 Posters
               </span>
-              <span id="posterCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="websites" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
                 Websites
               </span>
-              <span id="websiteCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="projects" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
                 Projects
               </span>
-              <span id="projectCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="education" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>
                 Education &amp; Certs
               </span>
-              <span id="eduCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="skills" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 Skills &amp; Languages
               </span>
-              <span id="skillCountTab" class="drawer-count">0</span>
             </button>
             <button type="button" data-tab="contact" class="drawer-item">
               <span class="flex items-center gap-2.5">
@@ -708,12 +702,6 @@
     }
 
     function renderAll() {
-      document.getElementById('posterCountTab').textContent = state.posters.length;
-      document.getElementById('websiteCountTab').textContent = state.websites.length;
-      document.getElementById('projectCountTab').textContent = state.projects.length;
-      document.getElementById('expCountTab').textContent = state.experiences.length + state.highlights.length;
-      document.getElementById('eduCountTab').textContent = state.education.length + state.certifications.length;
-      document.getElementById('skillCountTab').textContent = state.skills.length;
 
       // Posters
       const pq = (document.getElementById('posterSearchInput').value || '').trim().toLowerCase();
