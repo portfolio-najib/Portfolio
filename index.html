@@ -503,7 +503,7 @@
 <body class="antialiased selection:bg-white selection:text-black">
 
   <!-- Top Navigation (No dot after NAJIB + Sliding Liquid Glass Section Pill) -->
-  <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-white/15">
+  <header class="relative md:fixed md:top-0 md:left-0 md:right-0 z-40 glass-nav border-b border-white/15">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="font-extrabold tracking-tight text-lg sm:text-xl text-white flex items-center gap-2 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
@@ -528,9 +528,9 @@
       </div>
     </div>
   </header>
-  <div class="scroll-progress-bar" aria-hidden="true"><div id="scrollProgressFill" class="scroll-progress-fill"></div></div>
+  <div class="scroll-progress-bar hidden md:block" aria-hidden="true"><div id="scrollProgressFill" class="scroll-progress-fill"></div></div>
 
-  <main id="top" class="scroll-mt-16 pt-16">
+  <main id="top" class="scroll-mt-16 pt-0 md:pt-16">
     <!-- Hero Section -->
     <section class="hero-bw relative overflow-hidden min-h-0 md:min-h-[calc(100vh-4rem)] flex flex-col justify-center pt-5 pb-10 sm:py-10 md:py-12">
       <div class="parallax-layer hero-glow-layer absolute inset-0 pointer-events-none" data-parallax-hero="0.16" aria-hidden="true"></div>
