@@ -22,20 +22,19 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #f4f4f5; color: #09090b; }
-    .portal-card {
+    body { font-family: 'Inter', system-ui, sans-serif; background: #fafafa; color: #09090b; }
+    .bw-card {
       background: #ffffff;
       border: 1px solid #e4e4e7;
       border-radius: 1rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
     .bw-input {
       background: #fafafa;
       border: 1px solid #e4e4e7;
       color: #09090b;
       border-radius: 0.75rem;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.85rem;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.84rem;
       width: 100%;
       transition: border-color 140ms ease, background 140ms ease;
     }
@@ -44,55 +43,77 @@
       background: #ffffff;
       border-color: #09090b;
     }
-    .nav-pill {
+    .drawer-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.625rem 0.85rem;
+      gap: 0.65rem;
+      padding: 0.65rem 0.9rem;
       border-radius: 0.75rem;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: #52525b;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #27272a;
       transition: background 140ms ease, color 140ms ease;
       cursor: pointer;
       text-align: left;
     }
-    .nav-pill:hover { background: #f4f4f5; color: #09090b; }
-    .nav-pill.is-active { background: #09090b; color: #ffffff; font-weight: 700; }
-    .nav-pill.is-active .nav-badge { background: rgba(255,255,255,0.18); color: #ffffff; }
-    .nav-badge {
+    .drawer-item:hover { background: #f4f4f5; }
+    .drawer-item.is-active {
+      background: #f4f4f5;
+      color: #09090b;
+      font-weight: 700;
+      border: 1px solid #d4d4d8;
+    }
+    .drawer-count {
+      font-size: 0.7rem;
+      font-weight: 700;
       padding: 0.1rem 0.45rem;
       border-radius: 9999px;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      background: #f4f4f5;
-      color: #3f3f46;
+      background: #e4e4e7;
+      color: #18181b;
+    }
+    .drawer-item.is-active .drawer-count {
+      background: #09090b;
+      color: #ffffff;
+    }
+    .seg-tab {
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.625rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #71717a;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .seg-tab.is-active {
+      background: #ffffff;
+      color: #09090b;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-black selection:text-white">
 
   <!-- Firebase Auth Login Gate -->
-  <div id="authGate" class="min-h-screen flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-md portal-card p-7 sm:p-8 space-y-6">
-      <div class="space-y-1.5">
-        <p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-zinc-400">Portfolio Portal</p>
-        <h1 class="text-2xl font-black tracking-tight text-black">Admin Sign In</h1>
-        <p class="text-xs text-zinc-500">Sign in with your Firebase account to manage your live portfolio.</p>
+  <div id="authGate" class="min-h-screen flex items-center justify-center px-4 py-10 bg-zinc-50">
+    <div class="w-full max-w-sm bw-card p-6 sm:p-7 space-y-5 shadow-sm">
+      <div class="space-y-1">
+        <p class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-zinc-400">Portfolio Admin</p>
+        <h1 class="text-2xl font-black tracking-tight text-black">Sign In</h1>
+        <p class="text-xs text-zinc-500">Sign in with your Firebase account to manage your portfolio.</p>
       </div>
-      <form id="loginForm" class="space-y-4">
+      <form id="loginForm" class="space-y-3.5">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Admin Email</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</label>
           <input id="loginEmail" type="email" required placeholder="el.varith.najib.official@gmail.com" class="bw-input" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Password</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Password</label>
           <input id="loginPass" type="password" required placeholder="Enter password" class="bw-input" />
         </div>
         <p id="loginErr" class="hidden text-xs font-semibold text-black bg-zinc-100 border border-zinc-300 rounded-xl px-3 py-2"></p>
-        <button id="loginBtn" type="submit" class="w-full py-3 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
+        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
           Sign In
         </button>
       </form>
@@ -103,256 +124,201 @@
     </div>
   </div>
 
-  <!-- Admin Portal Layout (Black & White) -->
-  <div id="adminApp" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
-    <div class="flex flex-col lg:flex-row gap-6 items-start">
+  <!-- Admin Portal Shell -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col">
 
-      <!-- Left Sidebar Card -->
-      <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 portal-card p-4 sm:p-5 space-y-5">
-        <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100">
-          <div>
-            <h2 class="text-base font-black tracking-tight text-black">Najib Portal</h2>
-            <p class="text-[11px] text-zinc-400 font-medium">Portfolio Admin</p>
+    <!-- Top App Bar (matches mobile portal header) -->
+    <header class="sticky top-0 z-40 bg-white border-b border-zinc-200 px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="openDrawerBtn" type="button" aria-label="Open menu"
+          class="lg:hidden p-1.5 -ml-1.5 rounded-lg text-zinc-800 hover:bg-zinc-100 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="leading-tight">
+          <div class="text-base font-black tracking-tight text-black">NAJIB</div>
+          <div class="text-[9px] font-bold tracking-[0.18em] uppercase text-zinc-500">PORTFOLIO ADMIN</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="syncStatus" class="px-2.5 py-1 rounded-full border border-zinc-200 bg-zinc-50 text-[10px] font-bold text-zinc-600">Connecting...</span>
+        <a href="./index.html" target="_blank" rel="noopener noreferrer" aria-label="View Live Portfolio"
+          class="w-9 h-9 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 flex items-center justify-center text-zinc-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Mobile Slide-Over Drawer Backdrop -->
+    <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] hidden lg:hidden"></div>
+
+    <div class="flex-1 flex max-w-7xl w-full mx-auto">
+
+      <!-- Left Navigation Drawer (Slide-over on mobile, sticky sidebar on desktop) -->
+      <aside id="sideDrawer"
+        class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-zinc-200 flex flex-col justify-between transform -translate-x-full transition-transform duration-200 ease-out lg:static lg:translate-x-0 lg:w-64 lg:shrink-0 lg:min-h-[calc(100vh-3.5rem)]">
+        <div class="flex-1 overflow-y-auto">
+          <div class="px-4 h-14 border-b border-zinc-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 text-sm font-bold text-zinc-900">
+              <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span>Muhammed Najib</span>
+            </div>
+            <button id="closeDrawerBtn" type="button" aria-label="Close menu" class="lg:hidden p-1 rounded-lg text-zinc-500 hover:bg-zinc-100 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
-          <a href="./index.html" target="_blank" rel="noopener noreferrer"
-            class="px-2.5 py-1 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-[11px] font-bold text-zinc-700 transition-colors">
-            Live &nearr;
-          </a>
+
+          <nav class="p-3 space-y-1">
+            <button type="button" data-tab="posters" class="drawer-item is-active">
+              <span>Posters</span>
+              <span id="posterCountTab" class="drawer-count">0</span>
+            </button>
+            <button type="button" data-tab="websites" class="drawer-item">
+              <span>Websites</span>
+              <span id="websiteCountTab" class="drawer-count">0</span>
+            </button>
+            <button type="button" data-tab="projects" class="drawer-item">
+              <span>Projects</span>
+              <span id="projectCountTab" class="drawer-count">0</span>
+            </button>
+            <button type="button" data-tab="experience" class="drawer-item">
+              <span>Work Experience</span>
+              <span id="expCountTab" class="drawer-count">0</span>
+            </button>
+            <button type="button" data-tab="education" class="drawer-item">
+              <span>Education &amp; Certs</span>
+              <span id="eduCountTab" class="drawer-count">0</span>
+            </button>
+            <button type="button" data-tab="skills" class="drawer-item">
+              <span>Skills &amp; Languages</span>
+              <span id="skillCountTab" class="drawer-count">0</span>
+            </button>
+
+            <div class="my-2 border-t border-zinc-200"></div>
+
+            <button type="button" data-tab="hero" class="drawer-item">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                Hero &amp; Profile
+              </span>
+            </button>
+            <button type="button" data-tab="contact" class="drawer-item">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                Contact &amp; Social
+              </span>
+            </button>
+            <a href="./index.html" target="_blank" rel="noopener noreferrer" class="drawer-item">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                Live Portfolio
+              </span>
+            </a>
+          </nav>
         </div>
 
-        <div class="space-y-1">
-          <p class="px-2 pb-1 text-[10px] font-extrabold tracking-[0.16em] uppercase text-zinc-400">Admin Menu</p>
-          <button type="button" data-tab="hero" class="nav-pill is-active">
-            <span>Hero &amp; Profile</span>
+        <div class="p-3 border-t border-zinc-200 space-y-1">
+          <button id="resetAllBtn" type="button" class="drawer-item text-xs text-zinc-500">
+            <span>Reset Defaults</span>
           </button>
-          <button type="button" data-tab="experience" class="nav-pill">
-            <span>Work Experience</span>
-            <span id="expCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="posters" class="nav-pill">
-            <span>Posters</span>
-            <span id="posterCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="websites" class="nav-pill">
-            <span>Websites</span>
-            <span id="websiteCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="projects" class="nav-pill">
-            <span>Projects</span>
-            <span id="projectCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="education" class="nav-pill">
-            <span>Education &amp; Certs</span>
-            <span id="eduCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="skills" class="nav-pill">
-            <span>Skills &amp; Languages</span>
-            <span id="skillCountTab" class="nav-badge">0</span>
-          </button>
-          <button type="button" data-tab="contact" class="nav-pill">
-            <span>Contact &amp; Social</span>
-          </button>
-        </div>
-
-        <div class="pt-3 border-t border-zinc-100 space-y-2">
-          <button id="resetAllBtn" type="button"
-            class="w-full py-2 px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-200 text-[11px] font-bold text-zinc-700 cursor-pointer">
-            Reset Defaults
-          </button>
-          <button id="logoutBtn" type="button"
-            class="w-full py-2.5 px-3 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-800 transition-colors cursor-pointer">
-            Log Out
+          <button id="logoutBtn" type="button" class="drawer-item font-semibold text-zinc-800">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+              Logout
+            </span>
           </button>
         </div>
       </aside>
 
-      <!-- Right Main Workspace -->
-      <main class="flex-1 min-w-0 w-full space-y-5">
+      <!-- Main Mobile-First Content Area -->
+      <main class="flex-1 min-w-0 px-4 sm:px-6 py-5 space-y-4">
 
-        <!-- Top Header Card -->
-        <div class="portal-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p id="panelEyebrow" class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-zinc-400">Profile</p>
-            <h1 id="panelTitle" class="text-xl sm:text-2xl font-black tracking-tight text-black">Hero &amp; Profile</h1>
-            <p id="panelDesc" class="text-xs text-zinc-500 mt-0.5">Update your name, role, bio, badge, and portrait photo.</p>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span id="syncStatus" class="px-3 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-[11px] font-bold text-zinc-700">Connecting...</span>
-            <a href="./index.html" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-bold hover:bg-zinc-800">
-              View Portfolio
-            </a>
-          </div>
-        </div>
-
-        <!-- 3 Stat Summary Cards Row -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4">
-          <div class="portal-card p-4 sm:p-5">
-            <p class="text-[10px] font-extrabold tracking-[0.16em] uppercase text-zinc-400">Posters</p>
-            <p id="statPosters" class="text-2xl sm:text-3xl font-black text-black mt-1">0</p>
-          </div>
-          <div class="portal-card p-4 sm:p-5">
-            <p class="text-[10px] font-extrabold tracking-[0.16em] uppercase text-zinc-400">Websites &amp; Projects</p>
-            <p id="statWebProj" class="text-2xl sm:text-3xl font-black text-black mt-1">0</p>
-          </div>
-          <div class="portal-card p-4 sm:p-5">
-            <p class="text-[10px] font-extrabold tracking-[0.16em] uppercase text-zinc-400">Experience &amp; Skills</p>
-            <p id="statExpSkills" class="text-2xl sm:text-3xl font-black text-black mt-1">0</p>
-          </div>
-        </div>
-
-        <!-- TAB: HERO -->
-        <section id="tab-hero" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-5 portal-card p-5 sm:p-6 space-y-4">
-            <h2 class="text-sm font-black uppercase tracking-wider text-black">Portrait Photo</h2>
-            <div class="w-40 aspect-[4/5] rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-100 mx-auto">
-              <img id="admHeroPreview" src="" alt="Preview" class="w-full h-full object-cover object-top grayscale contrast-125" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Upload Portrait</label>
-              <input id="admHeroFile" type="file" accept="image/*" class="bw-input text-xs file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-black file:text-white file:text-xs file:font-bold cursor-pointer" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Or Image URL</label>
-              <input id="admHeroImageUrl" type="text" placeholder="./posters/admin.image.jpeg" class="bw-input" />
-            </div>
-          </div>
-
-          <div class="xl:col-span-7 portal-card p-5 sm:p-6 space-y-4">
-            <h2 class="text-sm font-black uppercase tracking-wider text-black">Hero Text &amp; Details</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Display Name</label>
-                <input id="admHeroName" type="text" class="bw-input" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Role Pill</label>
-                <input id="admHeroRole" type="text" class="bw-input" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Availability Badge</label>
-                <input id="admHeroBadge" type="text" class="bw-input" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Location</label>
-                <input id="admHeroLocation" type="text" class="bw-input" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Bio</label>
-              <textarea id="admHeroBio" rows="4" class="bw-input"></textarea>
-            </div>
-            <button id="saveHeroBtn" type="button" class="px-6 py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-              Save Hero to Index
+        <!-- Title + Top Action Button Row -->
+        <div class="flex items-center justify-between gap-3">
+          <h1 id="panelTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-black">Posters</h1>
+          <div class="flex items-center gap-2">
+            <button id="topSaveBtn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 shadow-xs transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              Save Changes
             </button>
           </div>
-        </section>
-
-        <!-- TAB: EXPERIENCE -->
-        <section id="tab-experience" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-            <div class="xl:col-span-5 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Black Experience Card</h2>
-              <input id="admExpPeriod" type="text" placeholder="Period (e.g. 2025 – Present)" class="bw-input" />
-              <input id="admExpRole" type="text" placeholder="Role Title" class="bw-input" />
-              <textarea id="admExpOrg" rows="3" placeholder="Organization / Summary" class="bw-input"></textarea>
-              <button id="addExpBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                + Add Experience Card
-              </button>
-            </div>
-            <div class="xl:col-span-7 portal-card p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-black uppercase tracking-wider text-black">Black Experience Cards</h2>
-                <button id="saveAllExpBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                  Save Experience
-                </button>
-              </div>
-              <div id="admExpList" class="space-y-3"></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-            <div class="xl:col-span-5 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Highlight (01, 02...)</h2>
-              <input id="admHlTitle" type="text" placeholder="Highlight Title" class="bw-input" />
-              <textarea id="admHlDesc" rows="3" placeholder="Highlight Description" class="bw-input"></textarea>
-              <button id="addHlBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                + Add Highlight
-              </button>
-            </div>
-            <div class="xl:col-span-7 portal-card p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-black uppercase tracking-wider text-black">Experience Highlights</h2>
-                <button id="saveAllHlBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                  Save Highlights
-                </button>
-              </div>
-              <div id="admHlList" class="space-y-3"></div>
-            </div>
-          </div>
-        </section>
+        </div>
 
         <!-- TAB: POSTERS -->
-        <section id="tab-posters" class="tab-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-4 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-            <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Poster</h2>
-            <input id="admPosterTitle" type="text" placeholder="Poster Title (e.g. Al Misbah Offer)" class="bw-input" />
-            <input id="admPosterCat" type="text" placeholder="Category (e.g. Travel / Campaign)" class="bw-input" />
-            <textarea id="admPosterDesc" rows="2" placeholder="Short description" class="bw-input"></textarea>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Upload Poster Image</label>
-              <input id="admPosterFile" type="file" accept="image/*" class="bw-input text-xs file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-black file:text-white file:text-xs file:font-bold cursor-pointer" />
+        <section id="tab-posters" class="tab-panel space-y-3.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+              <input id="posterSearchInput" type="text" placeholder="Search posters by title or category..." class="bw-input pl-9 bg-white" />
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Or Image URL / Path</label>
-              <input id="admPosterUrl" type="text" placeholder="./posters/Poster (1).png" class="bw-input" />
-            </div>
-            <button id="addPosterBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-              + Add Poster
+            <button type="button" data-toggle-add="addPosterBox"
+              class="px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 shrink-0 cursor-pointer">
+              + Add
             </button>
           </div>
 
-          <div class="xl:col-span-8 portal-card p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Saved Posters</h2>
-              <div class="flex items-center gap-2">
-                <input id="posterSearchInput" type="text" placeholder="Search posters..." class="bw-input sm:w-48" />
-                <button id="saveAllPostersBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 shrink-0 cursor-pointer">
-                  Save All
-                </button>
-              </div>
-            </div>
-            <div id="admPostersList" class="space-y-3"></div>
+          <div id="addPosterBox" class="hidden bw-card p-4 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add New Poster</h2>
+            <input id="admPosterTitle" type="text" placeholder="Poster Title" class="bw-input" />
+            <input id="admPosterCat" type="text" placeholder="Category (e.g. Travel / Campaign)" class="bw-input" />
+            <textarea id="admPosterDesc" rows="2" placeholder="Short description" class="bw-input"></textarea>
+            <input id="admPosterFile" type="file" accept="image/*" class="bw-input text-xs file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-black file:text-white file:text-xs file:font-bold cursor-pointer" />
+            <input id="admPosterUrl" type="text" placeholder="Or Image URL (./posters/Poster (1).png)" class="bw-input" />
+            <button id="addPosterBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Poster</button>
           </div>
+
+          <div id="admPostersList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
         </section>
 
         <!-- TAB: WEBSITES -->
-        <section id="tab-websites" class="tab-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-4 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-            <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Website</h2>
-            <input id="admSiteTitle" type="text" placeholder="Website Name" class="bw-input" />
-            <input id="admSiteCat" type="text" placeholder="Tag / Category" class="bw-input" />
-            <input id="admSiteUrl" type="text" placeholder="https://example.com" class="bw-input" />
-            <textarea id="admSiteSummary" rows="2" placeholder="Short description" class="bw-input"></textarea>
-            <button id="addWebsiteBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-              + Add Website
+        <section id="tab-websites" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+              <input id="websiteSearchInput" type="text" placeholder="Search websites..." class="bw-input pl-9 bg-white" />
+            </div>
+            <button type="button" data-toggle-add="addWebsiteBox"
+              class="px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 shrink-0 cursor-pointer">
+              + Add
             </button>
           </div>
 
-          <div class="xl:col-span-8 portal-card p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Saved Websites</h2>
-              <button id="saveAllWebsitesBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                Save All Websites
-              </button>
-            </div>
-            <div id="admWebsitesList" class="space-y-3"></div>
+          <div id="addWebsiteBox" class="hidden bw-card p-4 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Website</h2>
+            <input id="admSiteTitle" type="text" placeholder="Website Name" class="bw-input" />
+            <input id="admSiteCat" type="text" placeholder="Category" class="bw-input" />
+            <input id="admSiteUrl" type="text" placeholder="https://example.com" class="bw-input" />
+            <textarea id="admSiteSummary" rows="2" placeholder="Short description" class="bw-input"></textarea>
+            <button id="addWebsiteBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Website</button>
           </div>
+
+          <div id="admWebsitesList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
         </section>
 
         <!-- TAB: PROJECTS -->
-        <section id="tab-projects" class="tab-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-4 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-            <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Project</h2>
+        <section id="tab-projects" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+              <input id="projectSearchInput" type="text" placeholder="Search projects..." class="bw-input pl-9 bg-white" />
+            </div>
+            <button type="button" data-toggle-add="addProjectBox"
+              class="px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 shrink-0 cursor-pointer">
+              + Add
+            </button>
+          </div>
+
+          <div id="addProjectBox" class="hidden bw-card p-4 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Project</h2>
             <select id="admProjCat" class="bw-input">
               <option value="web">Web Development</option>
               <option value="design">Graphic Design</option>
@@ -360,137 +326,137 @@
             </select>
             <input id="admProjTitle" type="text" placeholder="Project Title" class="bw-input" />
             <textarea id="admProjSummary" rows="2" placeholder="Short summary" class="bw-input"></textarea>
-            <textarea id="admProjDetails" rows="2" placeholder="Full modal details (optional)" class="bw-input"></textarea>
+            <textarea id="admProjDetails" rows="2" placeholder="Full details (optional)" class="bw-input"></textarea>
             <input id="admProjTags" type="text" placeholder="Tags (comma separated)" class="bw-input" />
             <input id="admProjUrl" type="text" placeholder="Project URL (optional)" class="bw-input" />
-            <button id="addProjectBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-              + Add Project
+            <button id="addProjectBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Project</button>
+          </div>
+
+          <div id="admProjectsList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
+        </section>
+
+        <!-- TAB: EXPERIENCE -->
+        <section id="tab-experience" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex bg-zinc-100 p-1 rounded-xl border border-zinc-200">
+              <button type="button" data-subtab="exp-cards" class="seg-tab is-active">Black Cards</button>
+              <button type="button" data-subtab="exp-highlights" class="seg-tab">Highlights (01–04)</button>
+            </div>
+            <button type="button" data-toggle-add="addExpWrap"
+              class="px-3.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 cursor-pointer">
+              + Add
             </button>
           </div>
 
-          <div class="xl:col-span-8 portal-card p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Saved Projects</h2>
-              <button id="saveAllProjectsBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                Save All Projects
-              </button>
+          <div id="addExpWrap" class="hidden bw-card p-4 space-y-3">
+            <div id="addExpCardForm" class="space-y-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Black Experience Card</h2>
+              <input id="admExpPeriod" type="text" placeholder="Period (e.g. 2025 – Present)" class="bw-input" />
+              <input id="admExpRole" type="text" placeholder="Role Title" class="bw-input" />
+              <textarea id="admExpOrg" rows="2" placeholder="Organization / Summary" class="bw-input"></textarea>
+              <button id="addExpBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Experience</button>
             </div>
-            <div id="admProjectsList" class="space-y-3"></div>
+            <div id="addHlForm" class="hidden space-y-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Highlight</h2>
+              <input id="admHlTitle" type="text" placeholder="Highlight Title" class="bw-input" />
+              <textarea id="admHlDesc" rows="2" placeholder="Description" class="bw-input"></textarea>
+              <button id="addHlBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Highlight</button>
+            </div>
           </div>
+
+          <div id="admExpList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
+          <div id="admHlList" class="hidden bw-card divide-y divide-zinc-200 overflow-hidden"></div>
         </section>
 
         <!-- TAB: EDUCATION & CERTIFICATIONS -->
-        <section id="tab-education" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-            <div class="xl:col-span-5 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Education</h2>
-              <input id="admEduSchool" type="text" placeholder="Institution / Level (e.g. University of Calicut)" class="bw-input" />
+        <section id="tab-education" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex bg-zinc-100 p-1 rounded-xl border border-zinc-200">
+              <button type="button" data-edusub="edu-list" class="seg-tab is-active">Education</button>
+              <button type="button" data-edusub="cert-list" class="seg-tab">Certifications</button>
+            </div>
+            <button type="button" data-toggle-add="addEduWrap"
+              class="px-3.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 cursor-pointer">
+              + Add
+            </button>
+          </div>
+
+          <div id="addEduWrap" class="hidden bw-card p-4 space-y-3">
+            <div id="addEduForm" class="space-y-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Education</h2>
+              <input id="admEduSchool" type="text" placeholder="Institution / Level" class="bw-input" />
               <input id="admEduDegree" type="text" placeholder="Degree / Stream" class="bw-input" />
               <input id="admEduPlace" type="text" placeholder="College / School Location" class="bw-input" />
               <input id="admEduPeriod" type="text" placeholder="Period (e.g. 2025 – 2028)" class="bw-input" />
-              <button id="addEduBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                + Add Education
-              </button>
+              <button id="addEduBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Education</button>
             </div>
-            <div class="xl:col-span-7 portal-card p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-black uppercase tracking-wider text-black">Education List</h2>
-                <button id="saveAllEduBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                  Save Education
-                </button>
-              </div>
-              <div id="admEduList" class="space-y-3"></div>
+            <div id="addCertForm" class="hidden space-y-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Certification</h2>
+              <input id="admCertDate" type="text" placeholder="Date / Badge" class="bw-input" />
+              <input id="admCertTitle" type="text" placeholder="Certification Title" class="bw-input" />
+              <textarea id="admCertDesc" rows="2" placeholder="Description" class="bw-input"></textarea>
+              <button id="addCertBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Certification</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-            <div class="xl:col-span-5 portal-card p-5 sm:p-6 space-y-3.5 h-fit">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Certification</h2>
-              <input id="admCertDate" type="text" placeholder="Date / Badge (e.g. 21 June 2025)" class="bw-input" />
-              <input id="admCertTitle" type="text" placeholder="Certification Title" class="bw-input" />
-              <textarea id="admCertDesc" rows="3" placeholder="Description" class="bw-input"></textarea>
-              <button id="addCertBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                + Add Certification
-              </button>
-            </div>
-            <div class="xl:col-span-7 portal-card p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm font-black uppercase tracking-wider text-black">Certifications</h2>
-                <button id="saveAllCertBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                  Save Certifications
-                </button>
-              </div>
-              <div id="admCertList" class="space-y-3"></div>
-            </div>
-          </div>
+          <div id="admEduList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
+          <div id="admCertList" class="hidden bw-card divide-y divide-zinc-200 overflow-hidden"></div>
         </section>
 
         <!-- TAB: SKILLS & LANGUAGES -->
-        <section id="tab-skills" class="tab-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-4 space-y-5">
-            <div class="portal-card p-5 sm:p-6 space-y-3.5">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Add Skill Card</h2>
-              <input id="admSkillCat" type="text" placeholder="Category (e.g. Video Editing)" class="bw-input" />
-              <input id="admSkillTitle" type="text" placeholder="Tools / Title (e.g. CapCut)" class="bw-input" />
-              <textarea id="admSkillDesc" rows="2" placeholder="Short description" class="bw-input"></textarea>
-              <button id="addSkillBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                + Add Skill
-              </button>
-            </div>
-
-            <div class="portal-card p-5 sm:p-6 space-y-3.5">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Languages</h2>
-              <p class="text-xs text-zinc-500">Comma-separated list of languages shown as pills.</p>
-              <input id="admLanguagesInput" type="text" placeholder="Malayalam, English (Intermediate), Arabic" class="bw-input" />
-              <button id="saveLanguagesBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                Save Languages
-              </button>
-            </div>
+        <section id="tab-skills" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-zinc-500">Tap any skill row to edit or reorder</span>
+            <button type="button" data-toggle-add="addSkillBox"
+              class="px-3.5 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 cursor-pointer">
+              + Add Skill
+            </button>
           </div>
 
-          <div class="xl:col-span-8 portal-card p-5 sm:p-6 space-y-4 h-fit">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-black uppercase tracking-wider text-black">Saved Skill Cards</h2>
-              <button id="saveAllSkillsBtn" type="button" class="px-4 py-2 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-                Save All Skills
-              </button>
-            </div>
-            <div id="admSkillsList" class="space-y-3"></div>
+          <div id="addSkillBox" class="hidden bw-card p-4 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Skill</h2>
+            <input id="admSkillCat" type="text" placeholder="Category (e.g. Video Editing)" class="bw-input" />
+            <input id="admSkillTitle" type="text" placeholder="Tools / Title" class="bw-input" />
+            <textarea id="admSkillDesc" rows="2" placeholder="Short description" class="bw-input"></textarea>
+            <button id="addSkillBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Skill</button>
+          </div>
+
+          <div id="admSkillsList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
+
+          <div class="bw-card p-4 space-y-2.5">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">Languages (comma separated)</label>
+            <input id="admLanguagesInput" type="text" placeholder="Malayalam, English (Intermediate), Arabic" class="bw-input" />
           </div>
         </section>
 
-        <!-- TAB: CONTACT -->
-        <section id="tab-contact" class="tab-panel hidden portal-card p-5 sm:p-6 space-y-4">
-          <h2 class="text-sm font-black uppercase tracking-wider text-black">Contact &amp; Social Links</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Email</label>
-              <input id="admEmail" type="email" class="bw-input" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Phone</label>
-              <input id="admPhone" type="text" class="bw-input" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">WhatsApp Link</label>
-              <input id="admWa" type="text" class="bw-input" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Instagram Link</label>
-              <input id="admIg" type="text" class="bw-input" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Facebook Link</label>
-              <input id="admFb" type="text" class="bw-input" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-zinc-500 uppercase mb-1">Threads Link</label>
-              <input id="admThreads" type="text" class="bw-input" />
+        <!-- TAB: HERO -->
+        <section id="tab-hero" class="tab-panel hidden bw-card p-4 sm:p-5 space-y-4">
+          <div class="flex items-center gap-4">
+            <img id="admHeroPreview" src="" alt="Portrait" class="w-16 h-20 rounded-xl object-cover object-top grayscale border border-zinc-200 bg-zinc-100 shrink-0" />
+            <div class="flex-1 min-w-0 space-y-2">
+              <input id="admHeroFile" type="file" accept="image/*" class="bw-input text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-black file:text-white file:text-xs file:font-bold cursor-pointer" />
+              <input id="admHeroImageUrl" type="text" placeholder="Or Image URL (./posters/admin.image.jpeg)" class="bw-input" />
             </div>
           </div>
-          <button id="saveContactBtn" type="button" class="px-6 py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer">
-            Save Contact &amp; Socials
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="admHeroName" type="text" placeholder="Display Name" class="bw-input" />
+            <input id="admHeroRole" type="text" placeholder="Role" class="bw-input" />
+            <input id="admHeroBadge" type="text" placeholder="Availability Badge" class="bw-input" />
+            <input id="admHeroLocation" type="text" placeholder="Location" class="bw-input" />
+          </div>
+          <textarea id="admHeroBio" rows="3" placeholder="Bio" class="bw-input"></textarea>
+        </section>
+
+        <!-- TAB: CONTACT -->
+        <section id="tab-contact" class="tab-panel hidden bw-card p-4 sm:p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="admEmail" type="email" placeholder="Email" class="bw-input" />
+            <input id="admPhone" type="text" placeholder="Phone" class="bw-input" />
+            <input id="admWa" type="text" placeholder="WhatsApp Link" class="bw-input" />
+            <input id="admIg" type="text" placeholder="Instagram Link" class="bw-input" />
+            <input id="admFb" type="text" placeholder="Facebook Link" class="bw-input" />
+            <input id="admThreads" type="text" placeholder="Threads Link" class="bw-input" />
+          </div>
         </section>
 
       </main>
@@ -498,7 +464,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-black text-white text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-black text-white text-xs font-bold shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
@@ -586,6 +552,8 @@
     };
 
     let state = structuredClone(DEFAULT_STATE);
+    let activeTab = 'posters';
+    const expandedRows = new Set();
 
     function normalizeExternalUrl(raw) {
       const s = String(raw || '').trim();
@@ -605,7 +573,7 @@
       toastEl.textContent = msg;
       toastEl.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
     }
 
     function setSyncBadge(text) {
@@ -622,8 +590,25 @@
       } catch (err) {
         console.error(err);
         setSyncBadge('Sync Error');
-        showToast('Cloud save failed — check Firestore rules');
+        showToast('Cloud save failed');
       }
+    }
+
+    function mergeIntoState(p) {
+      if (!p || typeof p !== 'object') return;
+      state = {
+        hero: { ...DEFAULT_STATE.hero, ...(p.hero || {}) },
+        experiences: Array.isArray(p.experiences) && p.experiences.length ? p.experiences : DEFAULT_STATE.experiences,
+        highlights: Array.isArray(p.highlights) && p.highlights.length ? p.highlights : DEFAULT_STATE.highlights,
+        posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters,
+        websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites,
+        projects: Array.isArray(p.projects) ? p.projects : DEFAULT_STATE.projects,
+        education: Array.isArray(p.education) && p.education.length ? p.education : DEFAULT_STATE.education,
+        certifications: Array.isArray(p.certifications) && p.certifications.length ? p.certifications : DEFAULT_STATE.certifications,
+        skills: Array.isArray(p.skills) && p.skills.length ? p.skills : DEFAULT_STATE.skills,
+        languages: Array.isArray(p.languages) && p.languages.length ? p.languages : DEFAULT_STATE.languages,
+        contact: { ...DEFAULT_STATE.contact, ...(p.contact || {}) }
+      };
     }
 
     async function loadCloudAndLocal() {
@@ -646,23 +631,6 @@
       renderAll();
     }
 
-    function mergeIntoState(p) {
-      if (!p || typeof p !== 'object') return;
-      state = {
-        hero: { ...DEFAULT_STATE.hero, ...(p.hero || {}) },
-        experiences: Array.isArray(p.experiences) && p.experiences.length ? p.experiences : DEFAULT_STATE.experiences,
-        highlights: Array.isArray(p.highlights) && p.highlights.length ? p.highlights : DEFAULT_STATE.highlights,
-        posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters,
-        websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites,
-        projects: Array.isArray(p.projects) ? p.projects : DEFAULT_STATE.projects,
-        education: Array.isArray(p.education) && p.education.length ? p.education : DEFAULT_STATE.education,
-        certifications: Array.isArray(p.certifications) && p.certifications.length ? p.certifications : DEFAULT_STATE.certifications,
-        skills: Array.isArray(p.skills) && p.skills.length ? p.skills : DEFAULT_STATE.skills,
-        languages: Array.isArray(p.languages) && p.languages.length ? p.languages : DEFAULT_STATE.languages,
-        contact: { ...DEFAULT_STATE.contact, ...(p.contact || {}) }
-      };
-    }
-
     function moveArrayItem(arrName, index, dir) {
       const arr = state[arrName];
       if (!Array.isArray(arr)) return;
@@ -673,16 +641,7 @@
       arr[target] = tmp;
       saveState();
       renderAll();
-      showToast('Order updated');
-    }
-
-    function moveBtns(arrName, idx, len) {
-      return `
-        <button type="button" data-move-arr="${arrName}" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''}
-          class="px-2 py-1 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-black hover:text-white disabled:opacity-30 text-[11px] font-bold cursor-pointer" title="Move Up">&uarr;</button>
-        <button type="button" data-move-arr="${arrName}" data-move-idx="${idx}" data-move-dir="1" ${idx === len - 1 ? 'disabled' : ''}
-          class="px-2 py-1 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-black hover:text-white disabled:opacity-30 text-[11px] font-bold cursor-pointer" title="Move Down">&darr;</button>
-      `;
+      showToast('Moved');
     }
 
     function compressImageFile(file, maxW, cb) {
@@ -702,20 +661,229 @@
       reader.readAsDataURL(file);
     }
 
+    function accordionRow({ rowKey, arrName, idx, len, thumbHtml, title, badge, delAttr, bodyHtml }) {
+      const isOpen = expandedRows.has(rowKey);
+      return `
+        <div data-row-wrap="${escapeHtml(rowKey)}">
+          <div class="px-3.5 py-3 flex items-center justify-between gap-2.5 hover:bg-zinc-50 transition-colors">
+            <button type="button" data-toggle-row="${escapeHtml(rowKey)}" class="flex-1 min-w-0 flex items-center gap-2.5 text-left cursor-pointer">
+              <svg class="w-4 h-4 text-zinc-400 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-black' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+              ${thumbHtml}
+              <span class="text-sm font-semibold text-zinc-900 truncate">${escapeHtml(title)}</span>
+            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full border border-zinc-200 bg-zinc-50 text-[11px] font-semibold text-zinc-700">${escapeHtml(badge)}</span>
+              <button type="button" data-move-arr="${arrName}" data-move-idx="${idx}" data-move-dir="-1" ${idx === 0 ? 'disabled' : ''}
+                class="w-7 h-7 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white disabled:opacity-25 text-xs font-bold cursor-pointer" title="Move Up">&uarr;</button>
+              <button type="button" data-move-arr="${arrName}" data-move-idx="${idx}" data-move-dir="1" ${idx === len - 1 ? 'disabled' : ''}
+                class="w-7 h-7 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white disabled:opacity-25 text-xs font-bold cursor-pointer" title="Move Down">&darr;</button>
+            </div>
+          </div>
+          <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-2 bg-zinc-50/70 border-t border-zinc-100 space-y-2.5">
+            ${bodyHtml}
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" ${delAttr} class="px-3 py-1.5 rounded-lg border border-zinc-300 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
+              <button type="button" data-quick-save="1" class="px-3.5 py-1.5 rounded-lg bg-black text-white text-[11px] font-bold cursor-pointer">Save</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAll() {
-      // Counts & Stats
-      document.getElementById('expCountTab').textContent = state.experiences.length + state.highlights.length;
       document.getElementById('posterCountTab').textContent = state.posters.length;
       document.getElementById('websiteCountTab').textContent = state.websites.length;
       document.getElementById('projectCountTab').textContent = state.projects.length;
+      document.getElementById('expCountTab').textContent = state.experiences.length + state.highlights.length;
       document.getElementById('eduCountTab').textContent = state.education.length + state.certifications.length;
       document.getElementById('skillCountTab').textContent = state.skills.length;
 
-      document.getElementById('statPosters').textContent = state.posters.length;
-      document.getElementById('statWebProj').textContent = state.websites.length + state.projects.length;
-      document.getElementById('statExpSkills').textContent = state.experiences.length + state.skills.length;
+      // Posters
+      const pq = (document.getElementById('posterSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('admPostersList').innerHTML = state.posters.map((p, idx) => {
+        if (pq && !(p.title + ' ' + p.category + ' ' + p.desc).toLowerCase().includes(pq)) return '';
+        return accordionRow({
+          rowKey: 'poster:' + p.id,
+          arrName: 'posters',
+          idx,
+          len: state.posters.length,
+          thumbHtml: `<img src="${escapeHtml(p.image)}" alt="" class="w-8 h-8 rounded-full object-cover border border-zinc-200 shrink-0" />`,
+          title: p.title,
+          badge: p.category || 'Poster',
+          delAttr: `data-del-poster="${escapeHtml(p.id)}"`,
+          bodyHtml: `
+            <div data-poster-card="${escapeHtml(p.id)}" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input data-postfield="title" type="text" value="${escapeHtml(p.title)}" placeholder="Title" class="bw-input bg-white" />
+                <input data-postfield="category" type="text" value="${escapeHtml(p.category)}" placeholder="Category" class="bw-input bg-white" />
+              </div>
+              <input data-postfield="desc" type="text" value="${escapeHtml(p.desc)}" placeholder="Description" class="bw-input bg-white" />
+              <label class="inline-block px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-[11px] font-bold cursor-pointer">
+                Replace Image<input type="file" accept="image/*" data-replace-poster="${escapeHtml(p.id)}" class="hidden" />
+              </label>
+            </div>
+          `
+        });
+      }).join('') || '<p class="p-4 text-xs text-zinc-400 text-center">No posters found.</p>';
 
-      // Hero
+      // Websites
+      const wq = (document.getElementById('websiteSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('admWebsitesList').innerHTML = state.websites.map((w, idx) => {
+        if (wq && !(w.title + ' ' + w.category + ' ' + w.url).toLowerCase().includes(wq)) return '';
+        return accordionRow({
+          rowKey: 'web:' + w.id,
+          arrName: 'websites',
+          idx,
+          len: state.websites.length,
+          thumbHtml: `<span class="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-[11px] font-extrabold text-zinc-700 shrink-0">#${idx + 1}</span>`,
+          title: w.title,
+          badge: 'Live',
+          delAttr: `data-del-website="${escapeHtml(w.id)}"`,
+          bodyHtml: `
+            <div data-web-card="${escapeHtml(w.id)}" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input data-wfield="title" type="text" value="${escapeHtml(w.title)}" placeholder="Website Name" class="bw-input bg-white" />
+                <input data-wfield="category" type="text" value="${escapeHtml(w.category)}" placeholder="Category" class="bw-input bg-white" />
+              </div>
+              <input data-wfield="url" type="text" value="${escapeHtml(w.url)}" placeholder="https://..." class="bw-input bg-white" />
+              <input data-wfield="summary" type="text" value="${escapeHtml(w.summary)}" placeholder="Summary" class="bw-input bg-white" />
+            </div>
+          `
+        });
+      }).join('') || '<p class="p-4 text-xs text-zinc-400 text-center">No websites found.</p>';
+
+      // Projects
+      const prq = (document.getElementById('projectSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('admProjectsList').innerHTML = state.projects.map((p, idx) => {
+        if (prq && !(p.title + ' ' + p.summary + ' ' + p.categoryLabel).toLowerCase().includes(prq)) return '';
+        return accordionRow({
+          rowKey: 'proj:' + p.id,
+          arrName: 'projects',
+          idx,
+          len: state.projects.length,
+          thumbHtml: `<span class="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-[11px] font-extrabold text-zinc-700 shrink-0">#${idx + 1}</span>`,
+          title: p.title,
+          badge: p.categoryLabel || p.category,
+          delAttr: `data-del-project="${escapeHtml(p.id)}"`,
+          bodyHtml: `
+            <div data-proj-card="${escapeHtml(p.id)}" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input data-pfield="title" type="text" value="${escapeHtml(p.title)}" placeholder="Title" class="bw-input bg-white" />
+                <input data-pfield="tags" type="text" value="${escapeHtml((p.tags || []).join(', '))}" placeholder="Tags" class="bw-input bg-white" />
+              </div>
+              <input data-pfield="summary" type="text" value="${escapeHtml(p.summary)}" placeholder="Summary" class="bw-input bg-white" />
+              <input data-pfield="url" type="text" value="${escapeHtml(p.url || '')}" placeholder="URL (optional)" class="bw-input bg-white" />
+            </div>
+          `
+        });
+      }).join('') || '<p class="p-4 text-xs text-zinc-400 text-center">No projects found.</p>';
+
+      // Experience
+      document.getElementById('admExpList').innerHTML = state.experiences.map((ex, idx) => accordionRow({
+        rowKey: 'exp:' + ex.id,
+        arrName: 'experiences',
+        idx,
+        len: state.experiences.length,
+        thumbHtml: `<span class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">#${idx + 1}</span>`,
+        title: ex.role,
+        badge: ex.period,
+        delAttr: `data-del-exp="${escapeHtml(ex.id)}"`,
+        bodyHtml: `
+          <div data-exp-card="${escapeHtml(ex.id)}" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-efield="period" type="text" value="${escapeHtml(ex.period)}" placeholder="Period" class="bw-input bg-white" />
+              <input data-efield="role" type="text" value="${escapeHtml(ex.role)}" placeholder="Role" class="bw-input bg-white" />
+            </div>
+            <input data-efield="org" type="text" value="${escapeHtml(ex.org)}" placeholder="Organization / Details" class="bw-input bg-white" />
+          </div>
+        `
+      })).join('');
+
+      document.getElementById('admHlList').innerHTML = state.highlights.map((hl, idx) => accordionRow({
+        rowKey: 'hl:' + hl.id,
+        arrName: 'highlights',
+        idx,
+        len: state.highlights.length,
+        thumbHtml: `<span class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">${String(idx + 1).padStart(2, '0')}</span>`,
+        title: hl.title,
+        badge: 'Highlight',
+        delAttr: `data-del-hl="${escapeHtml(hl.id)}"`,
+        bodyHtml: `
+          <div data-hl-card="${escapeHtml(hl.id)}" class="space-y-2">
+            <input data-hfield="title" type="text" value="${escapeHtml(hl.title)}" placeholder="Title" class="bw-input bg-white" />
+            <textarea data-hfield="desc" rows="2" class="bw-input bg-white">${escapeHtml(hl.desc)}</textarea>
+          </div>
+        `
+      })).join('');
+
+      // Education & Certifications
+      document.getElementById('admEduList').innerHTML = state.education.map((ed, idx) => accordionRow({
+        rowKey: 'edu:' + ed.id,
+        arrName: 'education',
+        idx,
+        len: state.education.length,
+        thumbHtml: `<span class="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-[11px] font-extrabold text-zinc-700 shrink-0">#${idx + 1}</span>`,
+        title: ed.school,
+        badge: ed.period,
+        delAttr: `data-del-edu="${escapeHtml(ed.id)}"`,
+        bodyHtml: `
+          <div data-edu-card="${escapeHtml(ed.id)}" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-edfield="school" type="text" value="${escapeHtml(ed.school)}" placeholder="Institution" class="bw-input bg-white" />
+              <input data-edfield="period" type="text" value="${escapeHtml(ed.period)}" placeholder="Period" class="bw-input bg-white" />
+            </div>
+            <input data-edfield="degree" type="text" value="${escapeHtml(ed.degree)}" placeholder="Degree" class="bw-input bg-white" />
+            <input data-edfield="place" type="text" value="${escapeHtml(ed.place)}" placeholder="Location" class="bw-input bg-white" />
+          </div>
+        `
+      })).join('');
+
+      document.getElementById('admCertList').innerHTML = state.certifications.map((c, idx) => accordionRow({
+        rowKey: 'cert:' + c.id,
+        arrName: 'certifications',
+        idx,
+        len: state.certifications.length,
+        thumbHtml: `<span class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">#${idx + 1}</span>`,
+        title: c.title,
+        badge: c.date,
+        delAttr: `data-del-cert="${escapeHtml(c.id)}"`,
+        bodyHtml: `
+          <div data-cert-card="${escapeHtml(c.id)}" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-cfield="date" type="text" value="${escapeHtml(c.date)}" placeholder="Date" class="bw-input bg-white" />
+              <input data-cfield="title" type="text" value="${escapeHtml(c.title)}" placeholder="Title" class="bw-input bg-white" />
+            </div>
+            <textarea data-cfield="desc" rows="2" class="bw-input bg-white">${escapeHtml(c.desc)}</textarea>
+          </div>
+        `
+      })).join('');
+
+      // Skills & Languages
+      document.getElementById('admSkillsList').innerHTML = state.skills.map((sk, idx) => accordionRow({
+        rowKey: 'skill:' + sk.id,
+        arrName: 'skills',
+        idx,
+        len: state.skills.length,
+        thumbHtml: `<span class="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-[11px] font-extrabold text-zinc-700 shrink-0">#${idx + 1}</span>`,
+        title: sk.title,
+        badge: sk.category,
+        delAttr: `data-del-skill="${escapeHtml(sk.id)}"`,
+        bodyHtml: `
+          <div data-skill-card="${escapeHtml(sk.id)}" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-sfield="category" type="text" value="${escapeHtml(sk.category)}" placeholder="Category" class="bw-input bg-white" />
+              <input data-sfield="title" type="text" value="${escapeHtml(sk.title)}" placeholder="Title" class="bw-input bg-white" />
+            </div>
+            <input data-sfield="desc" type="text" value="${escapeHtml(sk.desc)}" placeholder="Description" class="bw-input bg-white" />
+          </div>
+        `
+      })).join('');
+
+      document.getElementById('admLanguagesInput').value = (state.languages || []).join(', ');
+
+      // Hero & Contact
       const h = state.hero;
       document.getElementById('admHeroName').value = h.name || '';
       document.getElementById('admHeroRole').value = h.role || '';
@@ -725,161 +893,6 @@
       document.getElementById('admHeroImageUrl').value = h.image && !h.image.startsWith('data:image/svg') ? h.image : '';
       document.getElementById('admHeroPreview').src = h.image || DEFAULT_PORTRAIT;
 
-      // Experience
-      document.getElementById('admExpList').innerHTML = state.experiences.map((ex, idx) => `
-        <div data-exp-card="${escapeHtml(ex.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('experiences', idx, state.experiences.length)}
-              <button type="button" data-del-exp="${escapeHtml(ex.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-efield="period" type="text" value="${escapeHtml(ex.period)}" placeholder="Period" class="bw-input bg-white" />
-            <input data-efield="role" type="text" value="${escapeHtml(ex.role)}" placeholder="Role" class="bw-input bg-white" />
-          </div>
-          <input data-efield="org" type="text" value="${escapeHtml(ex.org)}" placeholder="Organization / Details" class="bw-input bg-white" />
-        </div>
-      `).join('');
-
-      document.getElementById('admHlList').innerHTML = state.highlights.map((hl, idx) => `
-        <div data-hl-card="${escapeHtml(hl.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">${String(idx + 1).padStart(2, '0')}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('highlights', idx, state.highlights.length)}
-              <button type="button" data-del-hl="${escapeHtml(hl.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <input data-hfield="title" type="text" value="${escapeHtml(hl.title)}" placeholder="Title" class="bw-input bg-white" />
-          <textarea data-hfield="desc" rows="2" class="bw-input bg-white">${escapeHtml(hl.desc)}</textarea>
-        </div>
-      `).join('');
-
-      // Posters (filtered by search)
-      const q = (document.getElementById('posterSearchInput').value || '').trim().toLowerCase();
-      document.getElementById('admPostersList').innerHTML = state.posters.map((p, idx) => {
-        if (q && !(p.title + ' ' + p.category + ' ' + p.desc).toLowerCase().includes(q)) return '';
-        return `
-          <div data-poster-card="${escapeHtml(p.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 flex flex-col sm:flex-row gap-3 items-start">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-16 h-20 object-cover rounded-lg border border-zinc-200 bg-white shrink-0" />
-            <div class="flex-1 min-w-0 w-full space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  ${moveBtns('posters', idx, state.posters.length)}
-                  <label class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">
-                    Replace<input type="file" accept="image/*" data-replace-poster="${escapeHtml(p.id)}" class="hidden" />
-                  </label>
-                  <button type="button" data-del-poster="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input data-postfield="title" type="text" value="${escapeHtml(p.title)}" placeholder="Title" class="bw-input bg-white" />
-                <input data-postfield="category" type="text" value="${escapeHtml(p.category)}" placeholder="Category" class="bw-input bg-white" />
-              </div>
-              <input data-postfield="desc" type="text" value="${escapeHtml(p.desc)}" placeholder="Description" class="bw-input bg-white" />
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // Websites
-      document.getElementById('admWebsitesList').innerHTML = state.websites.map((w, idx) => `
-        <div data-web-card="${escapeHtml(w.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('websites', idx, state.websites.length)}
-              <button type="button" data-del-website="${escapeHtml(w.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-wfield="title" type="text" value="${escapeHtml(w.title)}" placeholder="Website Name" class="bw-input bg-white" />
-            <input data-wfield="category" type="text" value="${escapeHtml(w.category)}" placeholder="Category" class="bw-input bg-white" />
-          </div>
-          <input data-wfield="url" type="text" value="${escapeHtml(w.url)}" placeholder="https://..." class="bw-input bg-white" />
-          <input data-wfield="summary" type="text" value="${escapeHtml(w.summary)}" placeholder="Summary" class="bw-input bg-white" />
-        </div>
-      `).join('');
-
-      // Projects
-      document.getElementById('admProjectsList').innerHTML = state.projects.map((p, idx) => `
-        <div data-proj-card="${escapeHtml(p.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">${escapeHtml(p.categoryLabel || p.category)}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('projects', idx, state.projects.length)}
-              <button type="button" data-del-project="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-pfield="title" type="text" value="${escapeHtml(p.title)}" placeholder="Title" class="bw-input bg-white" />
-            <input data-pfield="tags" type="text" value="${escapeHtml((p.tags || []).join(', '))}" placeholder="Tags (comma separated)" class="bw-input bg-white" />
-          </div>
-          <input data-pfield="summary" type="text" value="${escapeHtml(p.summary)}" placeholder="Summary" class="bw-input bg-white" />
-          <input data-pfield="url" type="text" value="${escapeHtml(p.url || '')}" placeholder="URL (optional)" class="bw-input bg-white" />
-        </div>
-      `).join('');
-
-      // Education & Certifications
-      document.getElementById('admEduList').innerHTML = state.education.map((ed, idx) => `
-        <div data-edu-card="${escapeHtml(ed.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('education', idx, state.education.length)}
-              <button type="button" data-del-edu="${escapeHtml(ed.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-edfield="school" type="text" value="${escapeHtml(ed.school)}" placeholder="Institution" class="bw-input bg-white" />
-            <input data-edfield="period" type="text" value="${escapeHtml(ed.period)}" placeholder="Period" class="bw-input bg-white" />
-          </div>
-          <input data-edfield="degree" type="text" value="${escapeHtml(ed.degree)}" placeholder="Degree / Stream" class="bw-input bg-white" />
-          <input data-edfield="place" type="text" value="${escapeHtml(ed.place)}" placeholder="Location" class="bw-input bg-white" />
-        </div>
-      `).join('');
-
-      document.getElementById('admCertList').innerHTML = state.certifications.map((c, idx) => `
-        <div data-cert-card="${escapeHtml(c.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('certifications', idx, state.certifications.length)}
-              <button type="button" data-del-cert="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-cfield="date" type="text" value="${escapeHtml(c.date)}" placeholder="Date" class="bw-input bg-white" />
-            <input data-cfield="title" type="text" value="${escapeHtml(c.title)}" placeholder="Title" class="bw-input bg-white" />
-          </div>
-          <textarea data-cfield="desc" rows="2" class="bw-input bg-white">${escapeHtml(c.desc)}</textarea>
-        </div>
-      `).join('');
-
-      // Skills & Languages
-      document.getElementById('admSkillsList').innerHTML = state.skills.map((sk, idx) => `
-        <div data-skill-card="${escapeHtml(sk.id)}" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">#${idx + 1}</span>
-            <div class="flex items-center gap-1.5">
-              ${moveBtns('skills', idx, state.skills.length)}
-              <button type="button" data-del-skill="${escapeHtml(sk.id)}" class="px-2.5 py-1 rounded-lg border border-zinc-200 bg-white hover:bg-black hover:text-white text-[11px] font-bold cursor-pointer">Delete</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input data-sfield="category" type="text" value="${escapeHtml(sk.category)}" placeholder="Category" class="bw-input bg-white" />
-            <input data-sfield="title" type="text" value="${escapeHtml(sk.title)}" placeholder="Title" class="bw-input bg-white" />
-          </div>
-          <input data-sfield="desc" type="text" value="${escapeHtml(sk.desc)}" placeholder="Description" class="bw-input bg-white" />
-        </div>
-      `).join('');
-
-      document.getElementById('admLanguagesInput').value = (state.languages || []).join(', ');
-
-      // Contact
       const c = state.contact;
       document.getElementById('admEmail').value = c.email || '';
       document.getElementById('admPhone').value = c.phone || '';
@@ -889,77 +902,30 @@
       document.getElementById('admThreads').value = c.threads || '';
     }
 
-    // Sidebar tab switching + header metadata
-    const TAB_META = {
-      hero: { eyebrow: 'Profile', title: 'Hero & Profile', desc: 'Update your name, role, bio, badge, and portrait photo.' },
-      experience: { eyebrow: 'Career', title: 'Work Experience', desc: 'Manage black experience cards and 01–04 highlight cards.' },
-      posters: { eyebrow: 'Showcase', title: 'Graphic Design Posters', desc: 'Upload, reorder, search, and edit your poster carousel.' },
-      websites: { eyebrow: 'Live Links', title: 'Created Websites', desc: 'Add, reorder, and edit your live client website cards.' },
-      projects: { eyebrow: 'Portfolio', title: 'Selected Projects', desc: 'Organize and update your featured project cards.' },
-      education: { eyebrow: 'Academic', title: 'Education & Certifications', desc: 'Edit your degrees, schools, and credentials.' },
-      skills: { eyebrow: 'Capabilities', title: 'Skills & Languages', desc: 'Manage skill cards and spoken language pills.' },
-      contact: { eyebrow: 'Get In Touch', title: 'Contact & Social Links', desc: 'Update your email, phone, WhatsApp, and social profiles.' }
-    };
-
-    document.querySelectorAll('.nav-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.tab;
-        document.querySelectorAll('.nav-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-' + key));
-        const meta = TAB_META[key] || TAB_META.hero;
-        document.getElementById('panelEyebrow').textContent = meta.eyebrow;
-        document.getElementById('panelTitle').textContent = meta.title;
-        document.getElementById('panelDesc').textContent = meta.desc;
+    function commitAllInlineEdits() {
+      document.querySelectorAll('[data-poster-card]').forEach((card) => {
+        const item = state.posters.find((p) => p.id === card.dataset.posterCard);
+        if (!item) return;
+        item.title = card.querySelector('[data-postfield="title"]').value.trim() || item.title;
+        item.category = card.querySelector('[data-postfield="category"]').value.trim() || item.category;
+        item.desc = card.querySelector('[data-postfield="desc"]').value.trim();
       });
-    });
-
-    // Global delegation for Move Up / Move Down
-    document.getElementById('adminApp').addEventListener('click', (e) => {
-      const mv = e.target.closest('[data-move-arr]');
-      if (mv) {
-        moveArrayItem(mv.dataset.moveArr, parseInt(mv.dataset.moveIdx, 10), parseInt(mv.dataset.moveDir, 10));
-      }
-    });
-
-    // Hero handlers
-    document.getElementById('admHeroFile').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      compressImageFile(f, 900, (dataUrl) => {
-        state.hero.image = dataUrl;
-        document.getElementById('admHeroPreview').src = dataUrl;
-        document.getElementById('admHeroImageUrl').value = '';
-        saveState();
-        showToast('Portrait updated');
+      document.querySelectorAll('[data-web-card]').forEach((card) => {
+        const item = state.websites.find((w) => w.id === card.dataset.webCard);
+        if (!item) return;
+        item.title = card.querySelector('[data-wfield="title"]').value.trim() || item.title;
+        item.category = card.querySelector('[data-wfield="category"]').value.trim() || item.category;
+        item.url = normalizeExternalUrl(card.querySelector('[data-wfield="url"]').value) || item.url;
+        item.summary = card.querySelector('[data-wfield="summary"]').value.trim();
       });
-    });
-    document.getElementById('saveHeroBtn').addEventListener('click', () => {
-      state.hero.name = document.getElementById('admHeroName').value.trim() || state.hero.name;
-      state.hero.role = document.getElementById('admHeroRole').value.trim() || state.hero.role;
-      state.hero.badge = document.getElementById('admHeroBadge').value.trim() || state.hero.badge;
-      state.hero.location = document.getElementById('admHeroLocation').value.trim() || state.hero.location;
-      state.hero.bio = document.getElementById('admHeroBio').value.trim() || state.hero.bio;
-      const u = document.getElementById('admHeroImageUrl').value.trim();
-      if (u) state.hero.image = u;
-      saveState();
-      renderAll();
-      showToast('Hero saved');
-    });
-
-    // Experience handlers
-    document.getElementById('addExpBtn').addEventListener('click', () => {
-      const period = document.getElementById('admExpPeriod').value.trim();
-      const role = document.getElementById('admExpRole').value.trim();
-      const org = document.getElementById('admExpOrg').value.trim();
-      if (!role) { showToast('Enter a role title'); return; }
-      state.experiences.unshift({ id: 'exp-' + Date.now(), period: period || 'Present', role, org });
-      saveState(); renderAll();
-      document.getElementById('admExpPeriod').value = '';
-      document.getElementById('admExpRole').value = '';
-      document.getElementById('admExpOrg').value = '';
-      showToast('Experience added');
-    });
-    document.getElementById('saveAllExpBtn').addEventListener('click', () => {
+      document.querySelectorAll('[data-proj-card]').forEach((card) => {
+        const item = state.projects.find((p) => p.id === card.dataset.projCard);
+        if (!item) return;
+        item.title = card.querySelector('[data-pfield="title"]').value.trim() || item.title;
+        item.summary = card.querySelector('[data-pfield="summary"]').value.trim();
+        item.tags = card.querySelector('[data-pfield="tags"]').value.split(',').map((t) => t.trim()).filter(Boolean);
+        item.url = normalizeExternalUrl(card.querySelector('[data-pfield="url"]').value);
+      });
       document.querySelectorAll('[data-exp-card]').forEach((card) => {
         const item = state.experiences.find((x) => x.id === card.dataset.expCard);
         if (!item) return;
@@ -967,43 +933,182 @@
         item.role = card.querySelector('[data-efield="role"]').value.trim();
         item.org = card.querySelector('[data-efield="org"]').value.trim();
       });
-      saveState(); renderAll(); showToast('Experience saved');
-    });
-    document.getElementById('admExpList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-exp]');
-      if (!del) return;
-      state.experiences = state.experiences.filter((x) => x.id !== del.dataset.delExp);
-      saveState(); renderAll(); showToast('Removed');
-    });
-
-    document.getElementById('addHlBtn').addEventListener('click', () => {
-      const title = document.getElementById('admHlTitle').value.trim();
-      const desc = document.getElementById('admHlDesc').value.trim();
-      if (!title) { showToast('Enter highlight title'); return; }
-      state.highlights.push({ id: 'hl-' + Date.now(), title, desc });
-      saveState(); renderAll();
-      document.getElementById('admHlTitle').value = '';
-      document.getElementById('admHlDesc').value = '';
-      showToast('Highlight added');
-    });
-    document.getElementById('saveAllHlBtn').addEventListener('click', () => {
       document.querySelectorAll('[data-hl-card]').forEach((card) => {
         const item = state.highlights.find((x) => x.id === card.dataset.hlCard);
         if (!item) return;
         item.title = card.querySelector('[data-hfield="title"]').value.trim();
         item.desc = card.querySelector('[data-hfield="desc"]').value.trim();
       });
-      saveState(); renderAll(); showToast('Highlights saved');
-    });
-    document.getElementById('admHlList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-hl]');
-      if (!del) return;
-      state.highlights = state.highlights.filter((x) => x.id !== del.dataset.delHl);
-      saveState(); renderAll(); showToast('Removed');
+      document.querySelectorAll('[data-edu-card]').forEach((card, i) => {
+        const item = state.education.find((x) => x.id === card.dataset.eduCard);
+        if (!item) return;
+        item.school = card.querySelector('[data-edfield="school"]').value.trim();
+        item.degree = card.querySelector('[data-edfield="degree"]').value.trim();
+        item.place = card.querySelector('[data-edfield="place"]').value.trim();
+        item.period = card.querySelector('[data-edfield="period"]').value.trim();
+        item.primary = i === 0;
+      });
+      document.querySelectorAll('[data-cert-card]').forEach((card) => {
+        const item = state.certifications.find((x) => x.id === card.dataset.certCard);
+        if (!item) return;
+        item.date = card.querySelector('[data-cfield="date"]').value.trim();
+        item.title = card.querySelector('[data-cfield="title"]').value.trim();
+        item.desc = card.querySelector('[data-cfield="desc"]').value.trim();
+      });
+      document.querySelectorAll('[data-skill-card]').forEach((card) => {
+        const item = state.skills.find((x) => x.id === card.dataset.skillCard);
+        if (!item) return;
+        item.category = card.querySelector('[data-sfield="category"]').value.trim();
+        item.title = card.querySelector('[data-sfield="title"]').value.trim();
+        item.desc = card.querySelector('[data-sfield="desc"]').value.trim();
+      });
+      state.languages = document.getElementById('admLanguagesInput').value.split(',').map((s) => s.trim()).filter(Boolean);
+      state.hero.name = document.getElementById('admHeroName').value.trim() || state.hero.name;
+      state.hero.role = document.getElementById('admHeroRole').value.trim() || state.hero.role;
+      state.hero.badge = document.getElementById('admHeroBadge').value.trim() || state.hero.badge;
+      state.hero.location = document.getElementById('admHeroLocation').value.trim() || state.hero.location;
+      state.hero.bio = document.getElementById('admHeroBio').value.trim() || state.hero.bio;
+      const hu = document.getElementById('admHeroImageUrl').value.trim();
+      if (hu) state.hero.image = hu;
+      state.contact.email = document.getElementById('admEmail').value.trim();
+      state.contact.phone = document.getElementById('admPhone').value.trim();
+      state.contact.whatsapp = normalizeExternalUrl(document.getElementById('admWa').value);
+      state.contact.instagram = normalizeExternalUrl(document.getElementById('admIg').value);
+      state.contact.facebook = normalizeExternalUrl(document.getElementById('admFb').value);
+      state.contact.threads = normalizeExternalUrl(document.getElementById('admThreads').value);
+    }
+
+    // Drawer open/close
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() {
+      sideDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+    function closeDrawer() {
+      sideDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    const TITLES = {
+      posters: 'Posters',
+      websites: 'Websites',
+      projects: 'Projects',
+      experience: 'Work Experience',
+      education: 'Education & Certs',
+      skills: 'Skills & Languages',
+      hero: 'Hero & Profile',
+      contact: 'Contact & Social'
+    };
+
+    document.querySelectorAll('.drawer-item[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.drawer-item[data-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-' + activeTab));
+        document.getElementById('panelTitle').textContent = TITLES[activeTab] || 'Portfolio';
+        closeDrawer();
+      });
     });
 
-    // Posters handlers
+    // Sub-tabs (Experience / Education)
+    document.querySelectorAll('[data-subtab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-subtab]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const isCards = btn.dataset.subtab === 'exp-cards';
+        document.getElementById('admExpList').classList.toggle('hidden', !isCards);
+        document.getElementById('admHlList').classList.toggle('hidden', isCards);
+        document.getElementById('addExpCardForm').classList.toggle('hidden', !isCards);
+        document.getElementById('addHlForm').classList.toggle('hidden', isCards);
+      });
+    });
+    document.querySelectorAll('[data-edusub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-edusub]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const isEdu = btn.dataset.edusub === 'edu-list';
+        document.getElementById('admEduList').classList.toggle('hidden', !isEdu);
+        document.getElementById('admCertList').classList.toggle('hidden', isEdu);
+        document.getElementById('addEduForm').classList.toggle('hidden', !isEdu);
+        document.getElementById('addCertForm').classList.toggle('hidden', isEdu);
+      });
+    });
+
+    // Global delegated clicks (accordion, move, quick save, toggle add, delete)
+    document.getElementById('adminApp').addEventListener('click', (e) => {
+      const tgAdd = e.target.closest('[data-toggle-add]');
+      if (tgAdd) {
+        document.getElementById(tgAdd.dataset.toggleAdd).classList.toggle('hidden');
+        return;
+      }
+      const rowBtn = e.target.closest('[data-toggle-row]');
+      if (rowBtn) {
+        const key = rowBtn.dataset.toggleRow;
+        if (expandedRows.has(key)) expandedRows.delete(key); else expandedRows.add(key);
+        renderAll();
+        return;
+      }
+      const mv = e.target.closest('[data-move-arr]');
+      if (mv) {
+        moveArrayItem(mv.dataset.moveArr, parseInt(mv.dataset.moveIdx, 10), parseInt(mv.dataset.moveDir, 10));
+        return;
+      }
+      if (e.target.closest('[data-quick-save]')) {
+        commitAllInlineEdits();
+        saveState(); renderAll(); showToast('Saved');
+        return;
+      }
+      const delPoster = e.target.closest('[data-del-poster]');
+      if (delPoster) { state.posters = state.posters.filter((p) => p.id !== delPoster.dataset.delPoster); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delWeb = e.target.closest('[data-del-website]');
+      if (delWeb) { state.websites = state.websites.filter((w) => w.id !== delWeb.dataset.delWebsite); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delProj = e.target.closest('[data-del-project]');
+      if (delProj) { state.projects = state.projects.filter((p) => p.id !== delProj.dataset.delProject); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delExp = e.target.closest('[data-del-exp]');
+      if (delExp) { state.experiences = state.experiences.filter((x) => x.id !== delExp.dataset.delExp); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delHl = e.target.closest('[data-del-hl]');
+      if (delHl) { state.highlights = state.highlights.filter((x) => x.id !== delHl.dataset.delHl); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delEdu = e.target.closest('[data-del-edu]');
+      if (delEdu) { state.education = state.education.filter((x) => x.id !== delEdu.dataset.delEdu); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delCert = e.target.closest('[data-del-cert]');
+      if (delCert) { state.certifications = state.certifications.filter((x) => x.id !== delCert.dataset.delCert); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delSkill = e.target.closest('[data-del-skill]');
+      if (delSkill) { state.skills = state.skills.filter((x) => x.id !== delSkill.dataset.delSkill); saveState(); renderAll(); showToast('Deleted'); return; }
+    });
+
+    document.getElementById('topSaveBtn').addEventListener('click', () => {
+      commitAllInlineEdits();
+      saveState(); renderAll(); showToast('All changes saved');
+    });
+
+    // Search inputs
     document.getElementById('posterSearchInput').addEventListener('input', renderAll);
+    document.getElementById('websiteSearchInput').addEventListener('input', renderAll);
+    document.getElementById('projectSearchInput').addEventListener('input', renderAll);
+
+    // Replace poster / Hero upload
+    document.getElementById('admPostersList').addEventListener('change', (e) => {
+      const inp = e.target.closest('[data-replace-poster]');
+      if (!inp || !inp.files || !inp.files[0]) return;
+      compressImageFile(inp.files[0], 900, (dataUrl) => {
+        const item = state.posters.find((p) => p.id === inp.dataset.replacePoster);
+        if (item) { item.image = dataUrl; saveState(); renderAll(); showToast('Poster image replaced'); }
+      });
+    });
+    document.getElementById('admHeroFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressImageFile(f, 900, (dataUrl) => {
+        state.hero.image = dataUrl;
+        document.getElementById('admHeroPreview').src = dataUrl;
+        document.getElementById('admHeroImageUrl').value = '';
+        saveState(); showToast('Portrait updated');
+      });
+    });
+
+    // Add item handlers
     document.getElementById('addPosterBtn').addEventListener('click', () => {
       const title = document.getElementById('admPosterTitle').value.trim() || 'Untitled Poster';
       const category = document.getElementById('admPosterCat').value.trim() || 'Graphic Design';
@@ -1014,76 +1119,33 @@
         compressImageFile(fileInp.files[0], 900, (dataUrl) => {
           state.posters.unshift({ id: 'poster-' + Date.now(), title, category, desc, image: dataUrl });
           saveState(); renderAll(); fileInp.value = '';
+          document.getElementById('addPosterBox').classList.add('hidden');
           showToast('Poster added');
         });
       } else if (urlVal) {
         state.posters.unshift({ id: 'poster-' + Date.now(), title, category, desc, image: urlVal });
-        saveState(); renderAll();
-        document.getElementById('admPosterUrl').value = '';
+        saveState(); renderAll(); document.getElementById('admPosterUrl').value = '';
+        document.getElementById('addPosterBox').classList.add('hidden');
         showToast('Poster added');
-      } else {
-        showToast('Upload a poster image or enter a URL');
-      }
-    });
-    document.getElementById('saveAllPostersBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-poster-card]').forEach((card) => {
-        const item = state.posters.find((p) => p.id === card.dataset.posterCard);
-        if (!item) return;
-        item.title = card.querySelector('[data-postfield="title"]').value.trim() || item.title;
-        item.category = card.querySelector('[data-postfield="category"]').value.trim() || item.category;
-        item.desc = card.querySelector('[data-postfield="desc"]').value.trim();
-      });
-      saveState(); renderAll(); showToast('Posters saved');
-    });
-    document.getElementById('admPostersList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-poster]');
-      if (!del) return;
-      state.posters = state.posters.filter((p) => p.id !== del.dataset.delPoster);
-      saveState(); renderAll(); showToast('Poster deleted');
-    });
-    document.getElementById('admPostersList').addEventListener('change', (e) => {
-      const inp = e.target.closest('[data-replace-poster]');
-      if (!inp || !inp.files || !inp.files[0]) return;
-      compressImageFile(inp.files[0], 900, (dataUrl) => {
-        const item = state.posters.find((p) => p.id === inp.dataset.replacePoster);
-        if (item) { item.image = dataUrl; saveState(); renderAll(); showToast('Poster image replaced'); }
-      });
+      } else { showToast('Upload image or enter URL'); }
     });
 
-    // Websites handlers
     document.getElementById('addWebsiteBtn').addEventListener('click', () => {
       const title = document.getElementById('admSiteTitle').value.trim();
       const category = document.getElementById('admSiteCat').value.trim() || 'Created Website';
       const url = normalizeExternalUrl(document.getElementById('admSiteUrl').value);
       const summary = document.getElementById('admSiteSummary').value.trim() || 'Client website.';
-      if (!title || !url) { showToast('Enter website name and URL'); return; }
+      if (!title || !url) { showToast('Enter name and URL'); return; }
       state.websites.unshift({ id: 'web-' + Date.now(), title, category, summary, url });
       saveState(); renderAll();
       document.getElementById('admSiteTitle').value = '';
       document.getElementById('admSiteCat').value = '';
       document.getElementById('admSiteUrl').value = '';
       document.getElementById('admSiteSummary').value = '';
+      document.getElementById('addWebsiteBox').classList.add('hidden');
       showToast('Website added');
     });
-    document.getElementById('saveAllWebsitesBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-web-card]').forEach((card) => {
-        const item = state.websites.find((w) => w.id === card.dataset.webCard);
-        if (!item) return;
-        item.title = card.querySelector('[data-wfield="title"]').value.trim() || item.title;
-        item.category = card.querySelector('[data-wfield="category"]').value.trim() || item.category;
-        item.url = normalizeExternalUrl(card.querySelector('[data-wfield="url"]').value) || item.url;
-        item.summary = card.querySelector('[data-wfield="summary"]').value.trim();
-      });
-      saveState(); renderAll(); showToast('Websites saved');
-    });
-    document.getElementById('admWebsitesList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-website]');
-      if (!del) return;
-      state.websites = state.websites.filter((w) => w.id !== del.dataset.delWebsite);
-      saveState(); renderAll(); showToast('Website removed');
-    });
 
-    // Projects handlers
     document.getElementById('addProjectBtn').addEventListener('click', () => {
       const cat = document.getElementById('admProjCat').value;
       const labels = { web: 'Web Development', design: 'Graphic Design', video: 'Video & AI' };
@@ -1092,7 +1154,7 @@
       const details = document.getElementById('admProjDetails').value.trim() || summary;
       const tags = document.getElementById('admProjTags').value.split(',').map((t) => t.trim()).filter(Boolean);
       const url = normalizeExternalUrl(document.getElementById('admProjUrl').value);
-      if (!title || !summary) { showToast('Enter project title and summary'); return; }
+      if (!title || !summary) { showToast('Enter title and summary'); return; }
       state.projects.unshift({ id: 'p-' + Date.now(), category: cat, categoryLabel: labels[cat] || 'Project', title, summary, details, tags, url });
       saveState(); renderAll();
       document.getElementById('admProjTitle').value = '';
@@ -1100,58 +1162,50 @@
       document.getElementById('admProjDetails').value = '';
       document.getElementById('admProjTags').value = '';
       document.getElementById('admProjUrl').value = '';
+      document.getElementById('addProjectBox').classList.add('hidden');
       showToast('Project added');
     });
-    document.getElementById('saveAllProjectsBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-proj-card]').forEach((card) => {
-        const item = state.projects.find((p) => p.id === card.dataset.projCard);
-        if (!item) return;
-        item.title = card.querySelector('[data-pfield="title"]').value.trim() || item.title;
-        item.summary = card.querySelector('[data-pfield="summary"]').value.trim();
-        item.tags = card.querySelector('[data-pfield="tags"]').value.split(',').map((t) => t.trim()).filter(Boolean);
-        item.url = normalizeExternalUrl(card.querySelector('[data-pfield="url"]').value);
-      });
-      saveState(); renderAll(); showToast('Projects saved');
-    });
-    document.getElementById('admProjectsList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-project]');
-      if (!del) return;
-      state.projects = state.projects.filter((p) => p.id !== del.dataset.delProject);
-      saveState(); renderAll(); showToast('Project removed');
+
+    document.getElementById('addExpBtn').addEventListener('click', () => {
+      const period = document.getElementById('admExpPeriod').value.trim();
+      const role = document.getElementById('admExpRole').value.trim();
+      const org = document.getElementById('admExpOrg').value.trim();
+      if (!role) { showToast('Enter role title'); return; }
+      state.experiences.unshift({ id: 'exp-' + Date.now(), period: period || 'Present', role, org });
+      saveState(); renderAll();
+      document.getElementById('admExpPeriod').value = '';
+      document.getElementById('admExpRole').value = '';
+      document.getElementById('admExpOrg').value = '';
+      document.getElementById('addExpWrap').classList.add('hidden');
+      showToast('Experience added');
     });
 
-    // Education & Certifications handlers
+    document.getElementById('addHlBtn').addEventListener('click', () => {
+      const title = document.getElementById('admHlTitle').value.trim();
+      const desc = document.getElementById('admHlDesc').value.trim();
+      if (!title) { showToast('Enter highlight title'); return; }
+      state.highlights.push({ id: 'hl-' + Date.now(), title, desc });
+      saveState(); renderAll();
+      document.getElementById('admHlTitle').value = '';
+      document.getElementById('admHlDesc').value = '';
+      document.getElementById('addExpWrap').classList.add('hidden');
+      showToast('Highlight added');
+    });
+
     document.getElementById('addEduBtn').addEventListener('click', () => {
       const school = document.getElementById('admEduSchool').value.trim();
       const degree = document.getElementById('admEduDegree').value.trim();
       const place = document.getElementById('admEduPlace').value.trim();
       const period = document.getElementById('admEduPeriod').value.trim();
-      if (!school) { showToast('Enter institution name'); return; }
+      if (!school) { showToast('Enter institution'); return; }
       state.education.unshift({ id: 'edu-' + Date.now(), school, degree, place, period, primary: false });
       saveState(); renderAll();
       document.getElementById('admEduSchool').value = '';
       document.getElementById('admEduDegree').value = '';
       document.getElementById('admEduPlace').value = '';
       document.getElementById('admEduPeriod').value = '';
+      document.getElementById('addEduWrap').classList.add('hidden');
       showToast('Education added');
-    });
-    document.getElementById('saveAllEduBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-edu-card]').forEach((card, i) => {
-        const item = state.education.find((x) => x.id === card.dataset.eduCard);
-        if (!item) return;
-        item.school = card.querySelector('[data-edfield="school"]').value.trim();
-        item.degree = card.querySelector('[data-edfield="degree"]').value.trim();
-        item.place = card.querySelector('[data-edfield="place"]').value.trim();
-        item.period = card.querySelector('[data-edfield="period"]').value.trim();
-        item.primary = i === 0;
-      });
-      saveState(); renderAll(); showToast('Education saved');
-    });
-    document.getElementById('admEduList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-edu]');
-      if (!del) return;
-      state.education = state.education.filter((x) => x.id !== del.dataset.delEdu);
-      saveState(); renderAll(); showToast('Removed');
     });
 
     document.getElementById('addCertBtn').addEventListener('click', () => {
@@ -1164,78 +1218,31 @@
       document.getElementById('admCertDate').value = '';
       document.getElementById('admCertTitle').value = '';
       document.getElementById('admCertDesc').value = '';
+      document.getElementById('addEduWrap').classList.add('hidden');
       showToast('Certification added');
     });
-    document.getElementById('saveAllCertBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-cert-card]').forEach((card) => {
-        const item = state.certifications.find((x) => x.id === card.dataset.certCard);
-        if (!item) return;
-        item.date = card.querySelector('[data-cfield="date"]').value.trim();
-        item.title = card.querySelector('[data-cfield="title"]').value.trim();
-        item.desc = card.querySelector('[data-cfield="desc"]').value.trim();
-      });
-      saveState(); renderAll(); showToast('Certifications saved');
-    });
-    document.getElementById('admCertList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-cert]');
-      if (!del) return;
-      state.certifications = state.certifications.filter((x) => x.id !== del.dataset.delCert);
-      saveState(); renderAll(); showToast('Removed');
-    });
 
-    // Skills & Languages handlers
     document.getElementById('addSkillBtn').addEventListener('click', () => {
       const category = document.getElementById('admSkillCat').value.trim();
       const title = document.getElementById('admSkillTitle').value.trim();
       const desc = document.getElementById('admSkillDesc').value.trim();
-      if (!category || !title) { showToast('Enter skill category and title'); return; }
+      if (!category || !title) { showToast('Enter category and title'); return; }
       state.skills.push({ id: 'sk-' + Date.now(), category, title, desc });
       saveState(); renderAll();
       document.getElementById('admSkillCat').value = '';
       document.getElementById('admSkillTitle').value = '';
       document.getElementById('admSkillDesc').value = '';
+      document.getElementById('addSkillBox').classList.add('hidden');
       showToast('Skill added');
     });
-    document.getElementById('saveAllSkillsBtn').addEventListener('click', () => {
-      document.querySelectorAll('[data-skill-card]').forEach((card) => {
-        const item = state.skills.find((x) => x.id === card.dataset.skillCard);
-        if (!item) return;
-        item.category = card.querySelector('[data-sfield="category"]').value.trim();
-        item.title = card.querySelector('[data-sfield="title"]').value.trim();
-        item.desc = card.querySelector('[data-sfield="desc"]').value.trim();
-      });
-      saveState(); renderAll(); showToast('Skills saved');
-    });
-    document.getElementById('admSkillsList').addEventListener('click', (e) => {
-      const del = e.target.closest('[data-del-skill]');
-      if (!del) return;
-      state.skills = state.skills.filter((x) => x.id !== del.dataset.delSkill);
-      saveState(); renderAll(); showToast('Removed');
-    });
-    document.getElementById('saveLanguagesBtn').addEventListener('click', () => {
-      state.languages = document.getElementById('admLanguagesInput').value.split(',').map((s) => s.trim()).filter(Boolean);
-      saveState(); renderAll(); showToast('Languages saved');
-    });
 
-    // Contact handlers
-    document.getElementById('saveContactBtn').addEventListener('click', () => {
-      state.contact.email = document.getElementById('admEmail').value.trim();
-      state.contact.phone = document.getElementById('admPhone').value.trim();
-      state.contact.whatsapp = normalizeExternalUrl(document.getElementById('admWa').value);
-      state.contact.instagram = normalizeExternalUrl(document.getElementById('admIg').value);
-      state.contact.facebook = normalizeExternalUrl(document.getElementById('admFb').value);
-      state.contact.threads = normalizeExternalUrl(document.getElementById('admThreads').value);
-      saveState(); renderAll(); showToast('Contact & Socials saved');
-    });
-
-    // Reset Defaults
     document.getElementById('resetAllBtn').addEventListener('click', () => {
       if (!confirm('Reset all portfolio sections to defaults?')) return;
       state = structuredClone(DEFAULT_STATE);
       saveState(); renderAll(); showToast('Reset to defaults');
     });
 
-    // Firebase Auth Gate
+    // Firebase Auth
     const authGate = document.getElementById('authGate');
     const adminApp = document.getElementById('adminApp');
     const loginErr = document.getElementById('loginErr');
@@ -1243,10 +1250,8 @@
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       loginErr.classList.add('hidden');
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPass').value;
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPass').value);
       } catch (err) {
         loginErr.textContent = err.message || 'Sign in failed';
         loginErr.classList.remove('hidden');
