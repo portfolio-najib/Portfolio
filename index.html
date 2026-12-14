@@ -618,19 +618,16 @@
 
     <!-- WORK EXPERIENCE Section -->
     <section id="experience" class="scroll-mt-16 bg-white text-zinc-900 py-12 sm:py-20 lg:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 items-start">
-
-        <div class="parallax-layer md:col-span-5 space-y-4 sm:space-y-5" data-parallax-section="-10">
-          <div>
-            <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Career</p>
-            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Work Experience</h2>
-          </div>
-
-          <div id="experienceCardsList" class="space-y-4"></div>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-6 sm:mb-8">
+          <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Career</p>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Work Experience</h2>
         </div>
 
-        <div id="experienceHighlightsList" class="md:col-span-7 space-y-3.5 sm:space-y-4 md:pt-14"></div>
-
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-10 items-stretch">
+          <div id="experienceCardsList" class="md:col-span-5 flex flex-col justify-between gap-4"></div>
+          <div id="experienceHighlightsList" class="md:col-span-7 flex flex-col justify-between gap-4"></div>
+        </div>
       </div>
     </section>
 
@@ -703,30 +700,7 @@
             <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Academic Background</p>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Education</h2>
           </div>
-
-          <div class="space-y-4">
-            <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              <div>
-                <h3 class="text-lg font-extrabold text-black">University of Calicut</h3>
-                <p class="text-sm font-medium text-zinc-700">Bachelor of Arts (BA) in Arabic (Pursuing)</p>
-                <p class="text-xs text-zinc-500 mt-1">Ideal College of Arts &amp; Science, Kuttiyadi</p>
-              </div>
-              <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-bold shrink-0">
-                2025 &ndash; 2028 (Expected)
-              </span>
-            </div>
-
-            <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              <div>
-                <h3 class="text-lg font-extrabold text-black">Higher Secondary Education</h3>
-                <p class="text-sm font-medium text-zinc-700">Humanities &bull; CGPA: 8.1</p>
-                <p class="text-xs text-zinc-500 mt-1">Majmau Higher Secondary School, Vattichira</p>
-              </div>
-              <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-zinc-200 text-zinc-800 text-xs font-bold shrink-0">
-                2024 &ndash; 2025
-              </span>
-            </div>
-          </div>
+          <div id="educationList" class="space-y-4"></div>
         </div>
 
         <div class="md:col-span-5 space-y-6">
@@ -734,16 +708,7 @@
             <p class="text-xs font-extrabold tracking-[0.2em] uppercase text-zinc-500 mb-2">Credentials</p>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-black">Certification</h2>
           </div>
-
-          <div class="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-black text-white space-y-3 sm:space-y-4 shadow-xl">
-            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider uppercase">
-              21 June 2025
-            </span>
-            <h3 class="text-xl font-extrabold">Certificate of Participation &mdash; AI For All Program</h3>
-            <p class="text-sm text-zinc-300 leading-relaxed">
-              Completed the AI Aware stage on 21 June 2025. Certificate displays Intel, Digital India, and Central Board of Secondary Education (CBSE) branding.
-            </p>
-          </div>
+          <div id="certificationList" class="space-y-4"></div>
         </div>
       </div>
     </section>
@@ -756,40 +721,7 @@
           <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">Skills &amp; Languages</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2">
-            <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">Video Editing</h3>
-            <p class="text-base font-bold text-white">CapCut</p>
-            <p class="text-sm text-zinc-400">Reels, short-form editing, promotional videos</p>
-          </div>
-
-          <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2">
-            <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">Graphic Design</h3>
-            <p class="text-base font-bold text-white">Canva &amp; PixelLab</p>
-            <p class="text-sm text-zinc-400">Posters and social media graphics</p>
-          </div>
-
-          <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2">
-            <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">AI Tools</h3>
-            <p class="text-base font-bold text-white">ChatGPT, Claude, Google Gemini</p>
-            <p class="text-sm text-zinc-400">AI-assisted image and video creation</p>
-          </div>
-
-          <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2">
-            <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">Web Development</h3>
-            <p class="text-base font-bold text-white">Website Development</p>
-            <p class="text-sm text-zinc-400">Basic HTML and CSS, 3+ client websites</p>
-          </div>
-
-          <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2 sm:col-span-2 lg:col-span-2">
-            <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">Languages</h3>
-            <div class="flex flex-wrap gap-2.5 pt-1">
-              <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold">Malayalam</span>
-              <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold">English (Intermediate)</span>
-              <span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold">Arabic</span>
-            </div>
-          </div>
-        </div>
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -993,6 +925,21 @@
         { id: 'p3', category: 'video', categoryLabel: 'Video & AI', title: 'Reels & AI-Assisted Visuals', summary: 'Short-form video editing in CapCut paired with AI-assisted image and video creation.', details: 'Edited reels and promotional short-form videos using CapCut and produced AI-assisted image and video content for a personal Instagram page using ChatGPT, Claude, and Google Gemini.', tags: ['CapCut', 'AI Visuals', 'Reels'], url: '' }
       ];
 
+      const DEFAULT_EDUCATION = [
+        { id: 'edu-1', school: 'University of Calicut', degree: 'Bachelor of Arts (BA) in Arabic (Pursuing)', place: 'Ideal College of Arts & Science, Kuttiyadi', period: '2025 – 2028 (Expected)', primary: true },
+        { id: 'edu-2', school: 'Higher Secondary Education', degree: 'Humanities • CGPA: 8.1', place: 'Majmau Higher Secondary School, Vattichira', period: '2024 – 2025', primary: false }
+      ];
+      const DEFAULT_CERTIFICATIONS = [
+        { id: 'cert-1', date: '21 June 2025', title: 'Certificate of Participation — AI For All Program', desc: 'Completed the AI Aware stage on 21 June 2025. Certificate displays Intel, Digital India, and Central Board of Secondary Education (CBSE) branding.' }
+      ];
+      const DEFAULT_SKILLS = [
+        { id: 'sk-1', category: 'Video Editing', title: 'CapCut', desc: 'Reels, short-form editing, promotional videos' },
+        { id: 'sk-2', category: 'Graphic Design', title: 'Canva & PixelLab', desc: 'Posters and social media graphics' },
+        { id: 'sk-3', category: 'AI Tools', title: 'ChatGPT, Claude, Google Gemini', desc: 'AI-assisted image and video creation' },
+        { id: 'sk-4', category: 'Web Development', title: 'Website Development', desc: 'Basic HTML and CSS, 4+ client websites' }
+      ];
+      const DEFAULT_LANGUAGES = ['Malayalam', 'English (Intermediate)', 'Arabic'];
+
       const DEFAULT_EXPERIENCES = [
         { id: 'exp-1', period: 'May 2026 – Present', role: 'Freelance Graphic Designer & Web Developer', org: 'Al Misbah Holidays, Cognizia\'26, Kuppayam 3.0 & Thaiba Garden Group' },
         { id: 'exp-2', period: '2025 – Present', role: 'Videographer & Short-Form Editor', org: 'Thaiba Garden Group of Institutions — 20+ Short & Highlight Videos' },
@@ -1023,6 +970,10 @@
               hero: { ...DEFAULT_STATE.hero },
               experiences: DEFAULT_EXPERIENCES.slice(),
               highlights: DEFAULT_HIGHLIGHTS.slice(),
+        education: DEFAULT_EDUCATION.slice(),
+        certifications: DEFAULT_CERTIFICATIONS.slice(),
+        skills: DEFAULT_SKILLS.slice(),
+        languages: DEFAULT_LANGUAGES.slice(),
               posters: DEFAULT_STATE.posters.slice(),
               websites: DEFAULT_STATE.websites.slice(),
               projects: DEFAULT_PROJECTS.slice(),
@@ -1034,6 +985,10 @@
             hero: { ...DEFAULT_STATE.hero, ...(p.hero || {}) },
             experiences: Array.isArray(p.experiences) && p.experiences.length ? p.experiences : DEFAULT_EXPERIENCES.slice(),
             highlights: Array.isArray(p.highlights) && p.highlights.length ? p.highlights : DEFAULT_HIGHLIGHTS.slice(),
+            education: Array.isArray(p.education) && p.education.length ? p.education : DEFAULT_EDUCATION.slice(),
+            certifications: Array.isArray(p.certifications) && p.certifications.length ? p.certifications : DEFAULT_CERTIFICATIONS.slice(),
+            skills: Array.isArray(p.skills) && p.skills.length ? p.skills : DEFAULT_SKILLS.slice(),
+            languages: Array.isArray(p.languages) && p.languages.length ? p.languages : DEFAULT_LANGUAGES.slice(),
             posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters.slice(),
             websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites.slice(),
             projects: Array.isArray(p.projects) ? p.projects : DEFAULT_PROJECTS.slice(),
@@ -1259,7 +1214,7 @@
         const hlWrap = document.getElementById('experienceHighlightsList');
         if (expWrap) {
           expWrap.innerHTML = exps.map((ex) => `
-            <div class="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-black text-white space-y-2.5 sm:space-y-3 shadow-xl">
+            <div class="flex-1 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-black text-white space-y-2.5 sm:space-y-3 shadow-xl flex flex-col justify-center">
               <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[10px] sm:text-xs font-bold tracking-wider uppercase">
                 ${escapeHtml(ex.period)}
               </span>
@@ -1274,7 +1229,7 @@
         }
         if (hlWrap) {
           hlWrap.innerHTML = hls.map((hl, i) => `
-            <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex items-start gap-3 sm:gap-4">
+            <div class="flex-1 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex items-center gap-3 sm:gap-4">
               <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black text-white text-xs font-extrabold flex items-center justify-center shrink-0">${String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h4 class="text-sm sm:text-base font-extrabold text-black">${escapeHtml(hl.title)}</h4>
@@ -1282,6 +1237,63 @@
               </div>
             </div>
           `).join('');
+        }
+      }
+
+
+      function renderEducationAndSkills() {
+        const eduList = Array.isArray(state.education) && state.education.length ? state.education : DEFAULT_EDUCATION;
+        const certList = Array.isArray(state.certifications) && state.certifications.length ? state.certifications : DEFAULT_CERTIFICATIONS;
+        const skillsList = Array.isArray(state.skills) && state.skills.length ? state.skills : DEFAULT_SKILLS;
+        const langsList = Array.isArray(state.languages) && state.languages.length ? state.languages : DEFAULT_LANGUAGES;
+
+        const eduWrap = document.getElementById('educationList');
+        if (eduWrap) {
+          eduWrap.innerHTML = eduList.map((ed, idx) => `
+            <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-black">${escapeHtml(ed.school)}</h3>
+                <p class="text-sm font-medium text-zinc-700">${escapeHtml(ed.degree)}</p>
+                <p class="text-xs text-zinc-500 mt-1">${escapeHtml(ed.place)}</p>
+              </div>
+              <span class="self-start sm:self-center px-3.5 py-1.5 rounded-full ${ed.primary || idx === 0 ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} text-xs font-bold shrink-0">
+                ${escapeHtml(ed.period)}
+              </span>
+            </div>
+          `).join('');
+        }
+
+        const certWrap = document.getElementById('certificationList');
+        if (certWrap) {
+          certWrap.innerHTML = certList.map((c) => `
+            <div class="p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-black text-white space-y-3 sm:space-y-4 shadow-xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider uppercase">
+                ${escapeHtml(c.date)}
+              </span>
+              <h3 class="text-xl font-extrabold">${escapeHtml(c.title)}</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">${escapeHtml(c.desc)}</p>
+            </div>
+          `).join('');
+        }
+
+        const skillsWrap = document.getElementById('skillsGrid');
+        if (skillsWrap) {
+          const cardsHtml = skillsList.map((sk) => `
+            <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2">
+              <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">${escapeHtml(sk.category)}</h3>
+              <p class="text-base font-bold text-white">${escapeHtml(sk.title)}</p>
+              <p class="text-sm text-zinc-400">${escapeHtml(sk.desc)}</p>
+            </div>
+          `).join('');
+          const langHtml = `
+            <div class="p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-white/10 space-y-1.5 sm:space-y-2 sm:col-span-2 lg:col-span-2">
+              <h3 class="text-xs font-extrabold tracking-widest uppercase text-zinc-400">Languages</h3>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                ${langsList.map((lg) => `<span class="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold">${escapeHtml(lg)}</span>`).join('')}
+              </div>
+            </div>
+          `;
+          skillsWrap.innerHTML = cardsHtml + langHtml;
         }
       }
 
@@ -1689,6 +1701,10 @@
           hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
           experiences: Array.isArray(remote.experiences) && remote.experiences.length ? remote.experiences : state.experiences,
           highlights: Array.isArray(remote.highlights) && remote.highlights.length ? remote.highlights : state.highlights,
+          education: Array.isArray(remote.education) && remote.education.length ? remote.education : state.education,
+          certifications: Array.isArray(remote.certifications) && remote.certifications.length ? remote.certifications : state.certifications,
+          skills: Array.isArray(remote.skills) && remote.skills.length ? remote.skills : state.skills,
+          languages: Array.isArray(remote.languages) && remote.languages.length ? remote.languages : state.languages,
           posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
           websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
           projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
@@ -1697,6 +1713,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         renderHeroAndContact();
         renderExperience();
+        renderEducationAndSkills();
         renderWorks();
         renderProjects();
       };
