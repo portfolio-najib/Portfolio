@@ -832,67 +832,60 @@
     </div>
   </footer>
 
-  <!-- Project / Poster Detail Modal (Sleek Split Showcase on Desktop + External Close on Mobile + Liquid Glass Arrows) -->
+  <!-- Project / Poster Detail Modal -->
   <div id="projectModal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div id="modalStageShell" class="relative w-full max-w-lg md:max-w-4xl flex flex-col items-stretch">
-      <!-- Mobile Close Bar: outside and just above the image/card -->
-      <div class="flex md:hidden items-center justify-between mb-2 px-1">
-        <span id="modalCounterMob" class="text-[11px] font-bold tracking-wider uppercase text-zinc-400"></span>
-        <button id="closeProjectModalMob" type="button" aria-label="Close modal"
-          class="w-9 h-9 rounded-full liquid-btn flex items-center justify-center text-base font-bold text-white cursor-pointer">
-          &times;
-        </button>
-      </div>
+    <div id="modalStageShell" class="relative w-full max-w-lg md:max-w-4xl">
+      <div id="modalCardBox" class="relative w-full bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col md:grid md:grid-cols-12">
 
-      <div class="relative flex items-center">
-        <!-- Left Liquid Glass Arrow -->
-        <button id="modalPrevBtn" type="button" aria-label="Previous poster"
-          class="hidden absolute left-1.5 sm:-left-4 md:-left-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-xl">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-
-        <div id="modalCardBox" class="relative w-full bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[82vh] md:max-h-[90vh] flex flex-col md:grid md:grid-cols-12">
-          <!-- Desktop Close Button -->
-          <button id="closeProjectModal" type="button" aria-label="Close modal"
-            class="hidden md:flex absolute top-4 right-4 z-20 w-9 h-9 rounded-full liquid-btn items-center justify-center text-base font-bold cursor-pointer">
+        <!-- Mobile Top Bar inside card (keeps Close button inside card & above image) -->
+        <div class="flex md:hidden items-center justify-end px-3.5 pt-3 pb-1.5 bg-zinc-900/90 shrink-0">
+          <button id="closeProjectModalMob" type="button" aria-label="Close modal"
+            class="w-8 h-8 rounded-full liquid-btn flex items-center justify-center text-base font-bold text-white cursor-pointer">
             &times;
           </button>
-
-          <!-- Left: Visual Showcase Stage (shown for Posters) -->
-          <div id="modalImgStage" class="hidden md:col-span-7 bg-zinc-900/90 border-b md:border-b-0 md:border-r border-white/10 flex items-center justify-center p-4 sm:p-7 relative overflow-hidden">
-            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08) 0%, transparent 70%);"></div>
-            <img id="modalPosterImg" src="" alt="" class="relative z-10 max-h-[44vh] md:max-h-[72vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl poster-img-color" />
-          </div>
-
-          <!-- Right: Editorial Details Panel -->
-          <div id="modalInfoPanel" class="md:col-span-5 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-5 overflow-y-auto">
-            <div class="space-y-3.5 md:pr-8">
-              <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-zinc-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]"></span>
-              <h3 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight"></h3>
-              <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
-              <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
-            </div>
-
-            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-[11px] text-zinc-400">
-                <span class="block text-white font-semibold">Muhammed Najib</span>
-                <span>Portfolio Showcase</span>
-              </div>
-              <div id="modalLinkWrap" class="hidden">
-                <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-btn-primary text-xs font-extrabold uppercase tracking-wider">
-                  Open Live Project &nearr;
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <!-- Right Liquid Glass Arrow -->
-        <button id="modalNextBtn" type="button" aria-label="Next poster"
-          class="hidden absolute right-1.5 sm:-right-4 md:-right-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-xl">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        <!-- Desktop Close Button inside card -->
+        <button id="closeProjectModal" type="button" aria-label="Close modal"
+          class="hidden md:flex absolute top-4 right-4 z-30 w-9 h-9 rounded-full liquid-btn items-center justify-center text-base font-bold cursor-pointer">
+          &times;
         </button>
+
+        <!-- Left: Visual Showcase Stage (Arrows inside card, outside image, centered on image) -->
+        <div id="modalImgStage" class="hidden md:col-span-7 bg-zinc-900/90 border-b md:border-b-0 md:border-r border-white/10 flex items-center justify-center px-12 sm:px-14 md:px-16 py-3 sm:py-6 relative overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08) 0%, transparent 70%);"></div>
+
+          <button id="modalPrevBtn" type="button" aria-label="Previous poster"
+            class="hidden absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-lg">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+
+          <div class="relative z-10 w-full flex items-center justify-center">
+            <img id="modalPosterImg" src="" alt="" class="max-h-[42vh] md:max-h-[70vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl poster-img-color" />
+          </div>
+
+          <button id="modalNextBtn" type="button" aria-label="Next poster"
+            class="hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-lg">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+
+        <!-- Right: Editorial Details Panel -->
+        <div id="modalInfoPanel" class="md:col-span-5 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-4 overflow-y-auto">
+          <div class="space-y-3 md:pr-8">
+            <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-zinc-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]"></span>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight"></h3>
+            <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+            <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+
+          <div id="modalLinkWrap" class="hidden pt-4 border-t border-white/10">
+            <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-btn-primary text-xs font-extrabold uppercase tracking-wider">
+              Open Live Project &nearr;
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1424,7 +1417,6 @@
       const projectModal = document.getElementById('projectModal');
       const modalPrevBtn = document.getElementById('modalPrevBtn');
       const modalNextBtn = document.getElementById('modalNextBtn');
-      const modalCounterMob = document.getElementById('modalCounterMob');
       const modalShell = document.getElementById('modalStageShell');
       let activePosterIdx = -1;
 
@@ -1438,7 +1430,6 @@
         document.getElementById('modalDesc').textContent = poster.desc || '';
         document.getElementById('modalTags').innerHTML = '';
         document.getElementById('modalLinkWrap').classList.add('hidden');
-        if (modalCounterMob) modalCounterMob.textContent = (activePosterIdx + 1) + ' / ' + posters.length;
         const stageEl = document.getElementById('modalImgStage');
         const infoEl = document.getElementById('modalInfoPanel');
         const imgEl = document.getElementById('modalPosterImg');
@@ -1496,7 +1487,6 @@
         activePosterIdx = -1;
         modalPrevBtn.classList.add('hidden');
         modalNextBtn.classList.add('hidden');
-        if (modalCounterMob) modalCounterMob.textContent = '';
         document.getElementById('modalImgStage').classList.add('hidden');
         const infoEl = document.getElementById('modalInfoPanel');
         infoEl.classList.remove('md:col-span-5');
