@@ -838,7 +838,7 @@
       <div id="modalCardBox" class="relative w-full bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col md:grid md:grid-cols-12">
 
         <!-- Mobile Top Bar inside card (keeps Close button inside card & above image) -->
-        <div class="flex md:hidden items-center justify-end px-3.5 pt-3 pb-1.5 bg-zinc-900/90 shrink-0">
+        <div id="modalMobileCloseBar" class="flex md:hidden items-center justify-end px-3.5 pt-3 pb-1.5 bg-zinc-900/90 shrink-0">
           <button id="closeProjectModalMob" type="button" aria-label="Close modal"
             class="w-8 h-8 rounded-full liquid-btn flex items-center justify-center text-base font-bold text-white cursor-pointer">
             &times;
@@ -1436,6 +1436,10 @@
         imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_POSTER_IMG; };
         imgEl.src = poster.image || FALLBACK_POSTER_IMG;
         imgEl.alt = poster.title || 'Poster';
+        const mobBar = document.getElementById('modalMobileCloseBar');
+        const deskClose = document.getElementById('closeProjectModal');
+        if (mobBar) mobBar.classList.remove('hidden');
+        if (deskClose) { deskClose.classList.add('hidden'); deskClose.classList.add('md:flex'); }
         stageEl.classList.remove('hidden');
         infoEl.classList.remove('md:col-span-12');
         infoEl.classList.add('md:col-span-5');
@@ -1487,6 +1491,10 @@
         activePosterIdx = -1;
         modalPrevBtn.classList.add('hidden');
         modalNextBtn.classList.add('hidden');
+        const mobBar = document.getElementById('modalMobileCloseBar');
+        const deskClose = document.getElementById('closeProjectModal');
+        if (mobBar) mobBar.classList.add('hidden');
+        if (deskClose) { deskClose.classList.remove('hidden'); deskClose.classList.add('flex'); }
         document.getElementById('modalImgStage').classList.add('hidden');
         const infoEl = document.getElementById('modalInfoPanel');
         infoEl.classList.remove('md:col-span-5');
