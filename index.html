@@ -832,41 +832,67 @@
     </div>
   </footer>
 
-  <!-- Project / Poster Detail Modal (Sleek Split Showcase on Desktop) -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div id="modalCardBox" class="relative w-full max-w-lg md:max-w-4xl bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col md:grid md:grid-cols-12">
-      <button id="closeProjectModal" type="button" aria-label="Close modal"
-        class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full liquid-btn flex items-center justify-center text-base font-bold cursor-pointer">
-        &times;
-      </button>
-
-      <!-- Left: Visual Showcase Stage (shown for Posters) -->
-      <div id="modalImgStage" class="hidden md:col-span-7 bg-zinc-900/90 border-b md:border-b-0 md:border-r border-white/10 flex items-center justify-center p-4 sm:p-7 relative overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08) 0%, transparent 70%);"></div>
-        <img id="modalPosterImg" src="" alt="" class="relative z-10 max-h-[46vh] md:max-h-[72vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl poster-img-color" />
+  <!-- Project / Poster Detail Modal (Sleek Split Showcase on Desktop + External Close on Mobile + Liquid Glass Arrows) -->
+  <div id="projectModal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div id="modalStageShell" class="relative w-full max-w-lg md:max-w-4xl flex flex-col items-stretch">
+      <!-- Mobile Close Bar: outside and just above the image/card -->
+      <div class="flex md:hidden items-center justify-between mb-2 px-1">
+        <span id="modalCounterMob" class="text-[11px] font-bold tracking-wider uppercase text-zinc-400"></span>
+        <button id="closeProjectModalMob" type="button" aria-label="Close modal"
+          class="w-9 h-9 rounded-full liquid-btn flex items-center justify-center text-base font-bold text-white cursor-pointer">
+          &times;
+        </button>
       </div>
 
-      <!-- Right: Editorial Details Panel -->
-      <div id="modalInfoPanel" class="md:col-span-5 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-5 overflow-y-auto">
-        <div class="space-y-3.5 pr-8">
-          <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-zinc-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]"></span>
-          <h3 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight"></h3>
-          <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
-          <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+      <div class="relative flex items-center">
+        <!-- Left Liquid Glass Arrow -->
+        <button id="modalPrevBtn" type="button" aria-label="Previous poster"
+          class="hidden absolute left-1.5 sm:-left-4 md:-left-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+
+        <div id="modalCardBox" class="relative w-full bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden max-h-[82vh] md:max-h-[90vh] flex flex-col md:grid md:grid-cols-12">
+          <!-- Desktop Close Button -->
+          <button id="closeProjectModal" type="button" aria-label="Close modal"
+            class="hidden md:flex absolute top-4 right-4 z-20 w-9 h-9 rounded-full liquid-btn items-center justify-center text-base font-bold cursor-pointer">
+            &times;
+          </button>
+
+          <!-- Left: Visual Showcase Stage (shown for Posters) -->
+          <div id="modalImgStage" class="hidden md:col-span-7 bg-zinc-900/90 border-b md:border-b-0 md:border-r border-white/10 flex items-center justify-center p-4 sm:p-7 relative overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08) 0%, transparent 70%);"></div>
+            <img id="modalPosterImg" src="" alt="" class="relative z-10 max-h-[44vh] md:max-h-[72vh] w-auto max-w-full object-contain rounded-2xl shadow-2xl poster-img-color" />
+          </div>
+
+          <!-- Right: Editorial Details Panel -->
+          <div id="modalInfoPanel" class="md:col-span-5 p-5 sm:p-7 md:p-8 flex flex-col justify-between gap-5 overflow-y-auto">
+            <div class="space-y-3.5 md:pr-8">
+              <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-zinc-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]"></span>
+              <h3 id="modalTitle" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white leading-tight"></h3>
+              <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+              <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[11px] text-zinc-400">
+                <span class="block text-white font-semibold">Muhammed Najib</span>
+                <span>Portfolio Showcase</span>
+              </div>
+              <div id="modalLinkWrap" class="hidden">
+                <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-btn-primary text-xs font-extrabold uppercase tracking-wider">
+                  Open Live Project &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-[11px] text-zinc-400">
-            <span class="block text-white font-semibold">Muhammed Najib</span>
-            <span>Portfolio Showcase</span>
-          </div>
-          <div id="modalLinkWrap" class="hidden">
-            <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-btn-primary text-xs font-extrabold uppercase tracking-wider">
-              Open Live Project &nearr;
-            </a>
-          </div>
-        </div>
+        <!-- Right Liquid Glass Arrow -->
+        <button id="modalNextBtn" type="button" aria-label="Next poster"
+          class="hidden absolute right-1.5 sm:-right-4 md:-right-14 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full liquid-btn flex items-center justify-center text-white cursor-pointer shadow-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -1396,19 +1422,25 @@
       });
 
       const projectModal = document.getElementById('projectModal');
-      document.getElementById('postersGrid').addEventListener('click', (e) => {
-        const card = e.target.closest('[data-poster-id]');
-        if (!card) return;
-        const poster = (state.posters || []).find((p) => p.id === card.dataset.posterId);
-        if (!poster) return;
+      const modalPrevBtn = document.getElementById('modalPrevBtn');
+      const modalNextBtn = document.getElementById('modalNextBtn');
+      const modalCounterMob = document.getElementById('modalCounterMob');
+      const modalShell = document.getElementById('modalStageShell');
+      let activePosterIdx = -1;
+
+      function openPosterByIndex(idx) {
+        const posters = state.posters || [];
+        if (!posters.length) return;
+        activePosterIdx = ((idx % posters.length) + posters.length) % posters.length;
+        const poster = posters[activePosterIdx];
         document.getElementById('modalCategory').textContent = poster.category || 'Poster';
         document.getElementById('modalTitle').textContent = poster.title || 'Poster';
         document.getElementById('modalDesc').textContent = poster.desc || '';
         document.getElementById('modalTags').innerHTML = '';
         document.getElementById('modalLinkWrap').classList.add('hidden');
+        if (modalCounterMob) modalCounterMob.textContent = (activePosterIdx + 1) + ' / ' + posters.length;
         const stageEl = document.getElementById('modalImgStage');
         const infoEl = document.getElementById('modalInfoPanel');
-        const boxEl = document.getElementById('modalCardBox');
         const imgEl = document.getElementById('modalPosterImg');
         imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_POSTER_IMG; };
         imgEl.src = poster.image || FALLBACK_POSTER_IMG;
@@ -1416,23 +1448,61 @@
         stageEl.classList.remove('hidden');
         infoEl.classList.remove('md:col-span-12');
         infoEl.classList.add('md:col-span-5');
-        boxEl.classList.remove('md:max-w-xl');
-        boxEl.classList.add('md:max-w-4xl');
+        modalShell.classList.remove('md:max-w-xl');
+        modalShell.classList.add('md:max-w-4xl');
+        if (posters.length > 1) {
+          modalPrevBtn.classList.remove('hidden');
+          modalNextBtn.classList.remove('hidden');
+        } else {
+          modalPrevBtn.classList.add('hidden');
+          modalNextBtn.classList.add('hidden');
+        }
         projectModal.classList.remove('hidden');
+      }
+
+      document.getElementById('postersGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-poster-id]');
+        if (!card) return;
+        const idx = (state.posters || []).findIndex((p) => p.id === card.dataset.posterId);
+        if (idx === -1) return;
+        openPosterByIndex(idx);
       });
+
+      modalPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activePosterIdx >= 0) openPosterByIndex(activePosterIdx - 1);
+      });
+      modalNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activePosterIdx >= 0) openPosterByIndex(activePosterIdx + 1);
+      });
+
+      // Touch swipe inside poster modal on mobile
+      let modalTouchX = 0;
+      document.getElementById('modalImgStage').addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) modalTouchX = e.touches[0].clientX;
+      }, { passive: true });
+      document.getElementById('modalImgStage').addEventListener('touchend', (e) => {
+        if (activePosterIdx < 0 || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - modalTouchX;
+        if (Math.abs(dx) > 42) openPosterByIndex(activePosterIdx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
 
       projectsGrid.addEventListener('click', (e) => {
         const btn = e.target.closest('.view-project-btn');
         if (!btn) return;
         const proj = (state.projects || DEFAULT_PROJECTS).find((p) => p.id === btn.dataset.projectId);
         if (!proj) return;
+        activePosterIdx = -1;
+        modalPrevBtn.classList.add('hidden');
+        modalNextBtn.classList.add('hidden');
+        if (modalCounterMob) modalCounterMob.textContent = '';
         document.getElementById('modalImgStage').classList.add('hidden');
         const infoEl = document.getElementById('modalInfoPanel');
-        const boxEl = document.getElementById('modalCardBox');
         infoEl.classList.remove('md:col-span-5');
         infoEl.classList.add('md:col-span-12');
-        boxEl.classList.remove('md:max-w-4xl');
-        boxEl.classList.add('md:max-w-xl');
+        modalShell.classList.remove('md:max-w-4xl');
+        modalShell.classList.add('md:max-w-xl');
         document.getElementById('modalCategory').textContent = proj.categoryLabel || 'Project';
         document.getElementById('modalTitle').textContent = proj.title || '';
         document.getElementById('modalDesc').textContent = proj.details || proj.summary || '';
@@ -1444,9 +1514,19 @@
         projectModal.classList.remove('hidden');
       });
 
-      document.getElementById('closeProjectModal').addEventListener('click', () => projectModal.classList.add('hidden'));
-      projectModal.addEventListener('click', (e) => { if (e.target === projectModal) projectModal.classList.add('hidden'); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') projectModal.classList.add('hidden'); });
+      function closeModal() {
+        projectModal.classList.add('hidden');
+        activePosterIdx = -1;
+      }
+      document.getElementById('closeProjectModal').addEventListener('click', closeModal);
+      document.getElementById('closeProjectModalMob').addEventListener('click', closeModal);
+      projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (projectModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeModal();
+        if (activePosterIdx >= 0 && e.key === 'ArrowLeft') openPosterByIndex(activePosterIdx - 1);
+        if (activePosterIdx >= 0 && e.key === 'ArrowRight') openPosterByIndex(activePosterIdx + 1);
+      });
 
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
