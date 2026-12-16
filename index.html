@@ -914,8 +914,8 @@
           &times;
         </button>
       </div>
-      <div class="aspect-video w-full bg-black relative">
-        <video id="vModalNative" controls playsinline preload="none" class="hidden w-full h-full object-contain bg-black"></video>
+      <div id="vModalStage" class="w-full bg-black relative flex items-center justify-center overflow-hidden">
+        <video id="vModalNative" controls playsinline preload="metadata" class="hidden w-full max-h-[75vh] object-contain bg-black block"></video>
         <iframe id="vModalFrame" src="" class="hidden w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-zinc-950">
@@ -1657,20 +1657,36 @@
 
 
       const vModal = document.getElementById('videoModal');
+      const vStage = document.getElementById('vModalStage');
       const vFrame = document.getElementById('vModalFrame');
       const vNative = document.getElementById('vModalNative');
       const vGrid = document.getElementById('videosGrid');
       if (vGrid && vModal) {
+        function showIframePlayer(embedUrl, isVerticalIg) {
+          vNative.onerror = null;
+          vNative.pause();
+          vNative.removeAttribute('src');
+          vNative.classList.add('hidden');
+          if (vStage) {
+            vStage.classList.toggle('aspect-video', !isVerticalIg);
+            vStage.classList.toggle('aspect-[9/16]', !!isVerticalIg);
+            vStage.classList.toggle('max-h-[75vh]', !!isVerticalIg);
+          }
+          vFrame.src = embedUrl;
+          vFrame.classList.remove('hidden');
+        }
         vGrid.addEventListener('click', (e) => {
           const card = e.target.closest('[data-video-id]');
           if (!card) return;
           const vid = (state.videos || DEFAULT_VIDEOS).find((x) => x.id === card.dataset.videoId);
           if (!vid) return;
           const rawUrl = normalizeExternalUrl(vid.videoUrl);
+          const driveId = extractDriveId(rawUrl);
           const isDirectFile = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(rawUrl) || rawUrl.includes('/video/upload/');
-          const embed = isDirectFile ? '' : getVideoEmbedUrl(vid.videoUrl);
+          const isIg = /instagram\.com\/(reel|p|tv)\//i.test(rawUrl);
+          const embed = getVideoEmbedUrl(vid.videoUrl);
           const extHref = normalizeExternalUrl(vid.externalUrl || vid.videoUrl);
-          if (!isDirectFile && !embed && extHref && extHref !== '#') {
+          if (!isDirectFile && !driveId && !embed && extHref && extHref !== '#') {
             window.open(extHref, '_blank', 'noopener,noreferrer');
             return;
           }
@@ -1680,24 +1696,30 @@
           const ext = document.getElementById('vModalExtLink');
           if (extHref && extHref !== '#') { ext.href = extHref; ext.classList.remove('hidden'); }
           else { ext.classList.add('hidden'); }
-          if (isDirectFile) {
+          if (isDirectFile || driveId) {
             vFrame.classList.add('hidden');
             vFrame.removeAttribute('src');
-            vNative.src = rawUrl;
+            if (vStage) {
+              vStage.classList.remove('aspect-video', 'aspect-[9/16]', 'max-h-[75vh]');
+            }
+            const nativeSrc = driveId
+              ? ('https://drive.google.com/uc?export=download&id=' + driveId)
+              : rawUrl;
+            vNative.onerror = () => {
+              if (driveId && embed) showIframePlayer(embed, false);
+            };
+            vNative.src = nativeSrc;
             vNative.load();
             vNative.classList.remove('hidden');
             vNative.play().catch(() => {});
           } else {
-            vNative.pause();
-            vNative.removeAttribute('src');
-            vNative.classList.add('hidden');
-            vFrame.src = embed;
-            vFrame.classList.remove('hidden');
+            showIframePlayer(embed, isIg);
           }
           vModal.classList.remove('hidden');
         });
         function closeVModal() {
           vModal.classList.add('hidden');
+          vNative.onerror = null;
           vFrame.removeAttribute('src');
           vFrame.classList.add('hidden');
           vNative.pause();
