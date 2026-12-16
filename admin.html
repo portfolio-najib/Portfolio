@@ -989,13 +989,12 @@
       document.querySelectorAll('[data-video-card]').forEach((card) => {
         const item = state.videos.find((v) => v.id === card.dataset.videoCard);
         if (!item) return;
-        item.title = card.querySelector('[data-vfield="title"]').value.trim() || item.title;
-        item.category = card.querySelector('[data-vfield="category"]').value.trim();
-        item.duration = card.querySelector('[data-vfield="duration"]').value.trim();
-        item.videoUrl = normalizeExternalUrl(card.querySelector('[data-vfield="videoUrl"]').value);
-        item.externalUrl = normalizeExternalUrl(card.querySelector('[data-vfield="externalUrl"]').value);
-        item.thumb = card.querySelector('[data-vfield="thumb"]').value.trim();
-        item.desc = card.querySelector('[data-vfield="desc"]').value.trim();
+        const getV = (f) => { const el = card.querySelector('[data-vfield="' + f + '"]'); return el ? el.value.trim() : ''; };
+        item.title = getV('title') || item.title;
+        item.category = getV('category');
+        item.url = normalizeExternalUrl(getV('url'));
+        item.btnText = getV('btnText') || 'Visit Drive';
+        item.desc = getV('desc');
       });
 
       document.querySelectorAll('[data-web-card]').forEach((card) => {
