@@ -1932,4 +1932,213 @@
         isDraggingCarousel = false;
         postersTrack.classList.remove('is-dragging');
         scrollBoost = Math.max(-28, Math.min(28, dragVelocity * 0.85));
-        targetCarouselSpeed = getBaseCarousel
+        targetCarouselSpeed = getBaseCarouselSpeed();
+        setTimeout(() => { dragMoved = false; }, 60);
+      }
+
+      window.addEventListener('pointerup', endCarouselDrag);
+      window.addEventListener('pointercancel', endCarouselDrag);
+
+      postersTrack.addEventListener('click', (e) => {
+        if (dragMoved) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      function animateEndlessCarousel() {
+        if (!document.hidden) {
+          const halfWidth = postersTrack.scrollWidth / 2;
+          if (halfWidth > 0) {
+            carouselSpeed += (targetCarouselSpeed - carouselSpeed) * 0.08;
+            if (!isDraggingCarousel) {
+              carouselOffset += carouselSpeed + scrollBoost;
+              scrollBoost *= 0.9;
+              if (Math.abs(scrollBoost) < 0.05) scrollBoost = 0;
+            }
+            while (carouselOffset >= halfWidth) carouselOffset -= halfWidth;
+            while (carouselOffset < 0) carouselOffset += halfWidth;
+            postersTrack.style.transform = `translate3d(${(-carouselOffset).toFixed(2)}px, 0, 0)`;
+          }
+        }
+        requestAnimationFrame(animateEndlessCarousel);
+      }
+
+      window.__applyRemotePortfolioState = function (remote) {
+        if (!remote || typeof remote !== 'object') return;
+        state = {
+          hero: { ...DEFAULT_STATE.hero, ...(remote.hero || {}) },
+          experiences: Array.isArray(remote.experiences) && remote.experiences.length ? remote.experiences : state.experiences,
+          highlights: Array.isArray(remote.highlights) && remote.highlights.length ? remote.highlights : state.highlights,
+          education: Array.isArray(remote.education) && remote.education.length ? remote.education : state.education,
+          certifications: Array.isArray(remote.certifications) && remote.certifications.length ? remote.certifications : state.certifications,
+          skills: Array.isArray(remote.skills) && remote.skills.length ? remote.skills : state.skills,
+          languages: Array.isArray(remote.languages) && remote.languages.length ? remote.languages : state.languages,
+          posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
+          websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
+          videos: Array.isArray(remote.videos) ? remote.videos : state.videos,
+          projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
+          contact: { ...DEFAULT_CONTACT, ...(remote.contact || {}) }
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderHeroAndContact();
+        renderExperience();
+        renderEducationAndSkills();
+        renderWorks();
+        renderVideos();
+        renderProjects();
+      };
+
+      renderHeroAndContact();
+      renderExperience();
+      renderEducationAndSkills();
+      renderWorks();
+      renderVideos();
+      renderProjects();
+      updateActiveSectionOnScroll();
+      requestAnimationFrame(animateMagneticText);
+      requestAnimationFrame(animateEndlessCarousel);
+      requestAnimationFrame(animateTilt);
+    })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4g7T8sQDJnfeEkdtaShqsCOQb8frOr7s",
+      authDomain: "my-portfolio-9108b.firebaseapp.com",
+      projectId: "my-portfolio-9108b",
+      storageBucket: "my-portfolio-9108b.firebasestorage.app",
+      messagingSenderId: "815642822029",
+      appId: "1:815642822029:web:283e953ddf8438cde629c4",
+      measurementId: "G-CPHDBGX93C"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (e) {}
+      const db = getFirestore(app);
+      onSnapshot(doc(db, 'portfolio', 'main'), (snap) => {
+        if (snap.exists() && typeof window.__applyRemotePortfolioState === 'function') {
+          window.__applyRemotePortfolioState(snap.data());
+        }
+      }, (err) => {
+        console.warn('Firestore read error:', err && err.message);
+      });
+    } catch (err) {
+      console.warn('Firebase init error:', err && err.message);
+    }
+  </script>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressFill = document.getElementById('scrollProgressFill');
+      const heroLayers = Array.from(document.querySelectorAll('[data-parallax-hero]')).map((el) => ({
+        el,
+        speed: parseFloat(el.dataset.parallaxHero) || 0,
+        current: 0,
+        target: 0
+      }));
+      const sectionLayers = Array.from(document.querySelectorAll('[data-parallax-section]')).map((el) => ({
+        el,
+        range: parseFloat(el.dataset.parallaxSection) || 0,
+        current: 0,
+        target: 0
+      }));
+
+      // Smooth slow scroll-reveal for cards and headings
+      const revealSelector = 'section h2, #experienceCardsList > div, #experienceHighlightsList > div, #websitesGrid > article, #projectsGrid > article, #education article, #skills article';
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+      function bindReveals() {
+        document.querySelectorAll(revealSelector).forEach((el, idx) => {
+          if (!el.classList.contains('reveal-on-scroll')) {
+            el.classList.add('reveal-on-scroll');
+            el.style.transitionDelay = ((idx % 4) * 90) + 'ms';
+            io.observe(el);
+          }
+        });
+      }
+      bindReveals();
+
+      const mo = new MutationObserver(bindReveals);
+      ['experienceCardsList', 'experienceHighlightsList', 'websitesGrid', 'projectsGrid'].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) mo.observe(node, { childList: true });
+      });
+
+      let rafId = null;
+      function computeTargets() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressFill) {
+          progressFill.style.width = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)).toFixed(2) + '%';
+        }
+        if (reduceMotion) return;
+
+        const mobileFactor = window.innerWidth < 768 ? 0.45 : 1;
+        const clampedHero = Math.min(scrollY, window.innerHeight * 1.15);
+        for (const item of heroLayers) {
+          item.target = clampedHero * item.speed * mobileFactor;
+        }
+        const vh = window.innerHeight || 800;
+        for (const item of sectionLayers) {
+          const sec = item.el.closest('section') || item.el.parentElement;
+          const rect = sec.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          item.target = centerOffset * item.range * mobileFactor;
+        }
+      }
+
+      function animate() {
+        rafId = null;
+        if (reduceMotion) return;
+        let moving = false;
+        const ease = 0.08;
+        for (const item of heroLayers) {
+          const diff = item.target - item.current;
+          if (Math.abs(diff) > 0.15) {
+            item.current += diff * ease;
+            moving = true;
+          } else {
+            item.current = item.target;
+          }
+          item.el.style.transform = `translate3d(0, ${item.current.toFixed(1)}px, 0)`;
+        }
+        for (const item of sectionLayers) {
+          const diff = item.target - item.current;
+          if (Math.abs(diff) > 0.15) {
+            item.current += diff * ease;
+            moving = true;
+          } else {
+            item.current = item.target;
+          }
+          item.el.style.transform = `translate3d(0, ${item.current.toFixed(1)}px, 0)`;
+        }
+        if (moving) rafId = requestAnimationFrame(animate);
+      }
+
+      function onScroll() {
+        computeTargets();
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>
