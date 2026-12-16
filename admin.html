@@ -201,6 +201,12 @@
                 Websites
               </span>
             </button>
+            <button type="button" data-tab="videos" class="drawer-item">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Videos
+              </span>
+            </button>
             <button type="button" data-tab="projects" class="drawer-item">
               <span class="flex items-center gap-2.5">
                 <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -311,6 +317,40 @@
           </div>
 
           <div id="admWebsitesList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
+        </section>
+
+
+        <!-- TAB: VIDEOS (Drive & Instagram) -->
+        <section id="tab-videos" class="tab-panel hidden space-y-3.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+              <input id="videoSearchInput" type="text" placeholder="Search videos..." class="bw-input pl-9 bg-white" />
+            </div>
+            <button type="button" data-toggle-add="addVideoBox"
+              class="px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-black hover:text-white text-xs font-bold text-zinc-900 shrink-0 cursor-pointer">
+              + Add
+            </button>
+          </div>
+
+          <div id="addVideoBox" class="hidden bw-card p-4 space-y-3">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500">Add Video (Drive / Instagram)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="admVidTitle" type="text" placeholder="Video Title" class="bw-input" />
+              <input id="admVidCat" type="text" placeholder="Category (e.g. Highlight Video)" class="bw-input" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="admVidDuration" type="text" placeholder="Duration (optional, e.g. 01:45)" class="bw-input" />
+              <input id="admVidUrl" type="text" placeholder="Google Drive or Instagram Link" class="bw-input" />
+            </div>
+            <input id="admVidExtUrl" type="text" placeholder="Optional Instagram / Original Link (if Video URL is Drive)" class="bw-input" />
+            <input id="admVidThumbFile" type="file" accept="image/*" class="bw-input text-xs file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-black file:text-white file:text-xs file:font-bold cursor-pointer" />
+            <input id="admVidThumbUrl" type="text" placeholder="Or Thumbnail Image URL (optional)" class="bw-input" />
+            <textarea id="admVidDesc" rows="2" placeholder="Short description" class="bw-input"></textarea>
+            <button id="addVideoBtn" type="button" class="w-full py-2.5 rounded-xl bg-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Add Video</button>
+          </div>
+
+          <div id="admVideosList" class="bw-card divide-y divide-zinc-200 overflow-hidden"></div>
         </section>
 
         <!-- TAB: PROJECTS -->
@@ -525,6 +565,10 @@
         desc: 'Client promotional poster.',
         image: `./posters/Poster%20(${i + 1}).png`
       })),
+      videos: [
+        { id: 'vid-1', title: 'Thaiba Garden — Campus Highlight Film', category: 'Highlight Video', duration: '01:45', desc: 'Shot and edited highlight reel for Thaiba Garden Group of Institutions.', videoUrl: '', externalUrl: 'https://instagram.com/', thumb: '' },
+        { id: 'vid-2', title: 'Kuppayam 3.0 — Official Promo Teaser', category: 'Promotional Edit', duration: '00:55', desc: 'Widescreen promotional video edited in CapCut with motion titles.', videoUrl: '', externalUrl: 'https://drive.google.com/', thumb: '' }
+      ],
       websites: [
         { id: 'web-1', title: 'Kuppayam 3.0', category: 'Winter Intensive Camp Website', summary: 'Kuppayam 3.0 Winter Intensive Camp website', url: 'https://novafabulaofficial-dev.github.io/Website/' },
         { id: 'web-2', title: 'Al-Misbah Holidays', category: 'Travel Agency Website', summary: 'Official Travel Website for Al-Misbah Holidays', url: 'https://al-misbah-holidays.github.io' },
@@ -611,6 +655,7 @@
         highlights: Array.isArray(p.highlights) && p.highlights.length ? p.highlights : DEFAULT_STATE.highlights,
         posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters,
         websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites,
+        videos: Array.isArray(p.videos) ? p.videos : DEFAULT_STATE.videos,
         projects: Array.isArray(p.projects) ? p.projects : DEFAULT_STATE.projects,
         education: Array.isArray(p.education) && p.education.length ? p.education : DEFAULT_STATE.education,
         certifications: Array.isArray(p.certifications) && p.certifications.length ? p.certifications : DEFAULT_STATE.certifications,
@@ -730,6 +775,41 @@
           `
         });
       }).join('') || '<p class="p-4 text-xs text-zinc-400 text-center">No posters found.</p>';
+
+      
+      // Videos
+      const vq = (document.getElementById('videoSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('admVideosList').innerHTML = (state.videos || []).map((v, idx) => {
+        if (vq && !(v.title + ' ' + v.category + ' ' + v.desc).toLowerCase().includes(vq)) return '';
+        return accordionRow({
+          rowKey: 'vid:' + v.id,
+          arrName: 'videos',
+          idx,
+          len: state.videos.length,
+          thumbHtml: `<span class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[11px] font-extrabold shrink-0">&#9654;</span>`,
+          title: v.title,
+          badge: v.category || 'Video',
+          delAttr: `data-del-video="${escapeHtml(v.id)}"`,
+          bodyHtml: `
+            <div data-video-card="${escapeHtml(v.id)}" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input data-vfield="title" type="text" value="${escapeHtml(v.title)}" placeholder="Title" class="bw-input bg-white" />
+                <input data-vfield="category" type="text" value="${escapeHtml(v.category)}" placeholder="Category" class="bw-input bg-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input data-vfield="duration" type="text" value="${escapeHtml(v.duration || '')}" placeholder="Duration (optional)" class="bw-input bg-white" />
+                <input data-vfield="videoUrl" type="text" value="${escapeHtml(v.videoUrl || '')}" placeholder="Google Drive / Instagram URL" class="bw-input bg-white" />
+              </div>
+              <input data-vfield="externalUrl" type="text" value="${escapeHtml(v.externalUrl || '')}" placeholder="Optional Instagram / Original URL" class="bw-input bg-white" />
+              <input data-vfield="thumb" type="text" value="${escapeHtml(v.thumb || '')}" placeholder="Optional Thumbnail URL" class="bw-input bg-white" />
+              <input data-vfield="desc" type="text" value="${escapeHtml(v.desc)}" placeholder="Description" class="bw-input bg-white" />
+              <label class="inline-block px-3 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-[11px] font-bold cursor-pointer">
+                Upload Thumbnail<input type="file" accept="image/*" data-replace-vthumb="${escapeHtml(v.id)}" class="hidden" />
+              </label>
+            </div>
+          `
+        });
+      }).join('') || '<p class="p-4 text-xs text-zinc-400 text-center">No videos found.</p>';
 
       // Websites
       const wq = (document.getElementById('websiteSearchInput').value || '').trim().toLowerCase();
@@ -913,6 +993,19 @@
         item.category = card.querySelector('[data-postfield="category"]').value.trim() || item.category;
         item.desc = card.querySelector('[data-postfield="desc"]').value.trim();
       });
+
+      document.querySelectorAll('[data-video-card]').forEach((card) => {
+        const item = state.videos.find((v) => v.id === card.dataset.videoCard);
+        if (!item) return;
+        item.title = card.querySelector('[data-vfield="title"]').value.trim() || item.title;
+        item.category = card.querySelector('[data-vfield="category"]').value.trim();
+        item.duration = card.querySelector('[data-vfield="duration"]').value.trim();
+        item.videoUrl = normalizeExternalUrl(card.querySelector('[data-vfield="videoUrl"]').value);
+        item.externalUrl = normalizeExternalUrl(card.querySelector('[data-vfield="externalUrl"]').value);
+        item.thumb = card.querySelector('[data-vfield="thumb"]').value.trim();
+        item.desc = card.querySelector('[data-vfield="desc"]').value.trim();
+      });
+
       document.querySelectorAll('[data-web-card]').forEach((card) => {
         const item = state.websites.find((w) => w.id === card.dataset.webCard);
         if (!item) return;
@@ -999,6 +1092,7 @@
     const TITLES = {
       posters: 'Posters',
       websites: 'Websites',
+      videos: 'Videos',
       projects: 'Projects',
       experience: 'Work Experience',
       education: 'Education & Certs',
@@ -1065,6 +1159,8 @@
       }
       const delPoster = e.target.closest('[data-del-poster]');
       if (delPoster) { state.posters = state.posters.filter((p) => p.id !== delPoster.dataset.delPoster); saveState(); renderAll(); showToast('Deleted'); return; }
+      const delVid = e.target.closest('[data-del-video]');
+      if (delVid) { state.videos = state.videos.filter((v) => v.id !== delVid.dataset.delVideo); saveState(); renderAll(); showToast('Deleted'); return; }
       const delWeb = e.target.closest('[data-del-website]');
       if (delWeb) { state.websites = state.websites.filter((w) => w.id !== delWeb.dataset.delWebsite); saveState(); renderAll(); showToast('Deleted'); return; }
       const delProj = e.target.closest('[data-del-project]');
@@ -1089,6 +1185,7 @@
     // Search inputs
     document.getElementById('posterSearchInput').addEventListener('input', renderAll);
     document.getElementById('websiteSearchInput').addEventListener('input', renderAll);
+    document.getElementById('videoSearchInput').addEventListener('input', renderAll);
     document.getElementById('projectSearchInput').addEventListener('input', renderAll);
 
     // Replace poster / Hero upload
@@ -1131,6 +1228,47 @@
         document.getElementById('addPosterBox').classList.add('hidden');
         showToast('Poster added');
       } else { showToast('Upload image or enter URL'); }
+    });
+
+
+    document.getElementById('admVideosList').addEventListener('change', (e) => {
+      const inp = e.target.closest('[data-replace-vthumb]');
+      if (!inp || !inp.files || !inp.files[0]) return;
+      compressImageFile(inp.files[0], 900, (dataUrl) => {
+        const item = state.videos.find((v) => v.id === inp.dataset.replaceVthumb);
+        if (item) { item.thumb = dataUrl; saveState(); renderAll(); showToast('Thumbnail updated'); }
+      });
+    });
+
+    document.getElementById('addVideoBtn').addEventListener('click', () => {
+      const title = document.getElementById('admVidTitle').value.trim();
+      const category = document.getElementById('admVidCat').value.trim() || 'Video';
+      const duration = document.getElementById('admVidDuration').value.trim();
+      const videoUrl = normalizeExternalUrl(document.getElementById('admVidUrl').value);
+      const externalUrl = normalizeExternalUrl(document.getElementById('admVidExtUrl').value);
+      const thumbUrl = document.getElementById('admVidThumbUrl').value.trim();
+      const desc = document.getElementById('admVidDesc').value.trim();
+      const fileInp = document.getElementById('admVidThumbFile');
+      if (!title) { showToast('Enter video title'); return; }
+      const pushVideo = (thumb) => {
+        state.videos.unshift({ id: 'vid-' + Date.now(), title, category, duration, desc, videoUrl, externalUrl, thumb });
+        saveState(); renderAll();
+        document.getElementById('admVidTitle').value = '';
+        document.getElementById('admVidCat').value = '';
+        document.getElementById('admVidDuration').value = '';
+        document.getElementById('admVidUrl').value = '';
+        document.getElementById('admVidExtUrl').value = '';
+        document.getElementById('admVidThumbUrl').value = '';
+        document.getElementById('admVidDesc').value = '';
+        fileInp.value = '';
+        document.getElementById('addVideoBox').classList.add('hidden');
+        showToast('Video added');
+      };
+      if (fileInp.files && fileInp.files[0]) {
+        compressImageFile(fileInp.files[0], 900, pushVideo);
+      } else {
+        pushVideo(thumbUrl);
+      }
     });
 
     document.getElementById('addWebsiteBtn').addEventListener('click', () => {
