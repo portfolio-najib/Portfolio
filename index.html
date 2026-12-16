@@ -646,6 +646,7 @@
             <button type="button" data-wfilter="all" class="wfilter-btn px-4 py-2 rounded-full text-xs font-bold liquid-btn-primary cursor-pointer">All</button>
             <button type="button" data-wfilter="posters" class="wfilter-btn px-4 py-2 rounded-full text-xs font-bold liquid-btn cursor-pointer">Posters</button>
             <button type="button" data-wfilter="websites" class="wfilter-btn px-4 py-2 rounded-full text-xs font-bold liquid-btn cursor-pointer">Websites</button>
+            <button type="button" data-wfilter="videos" class="wfilter-btn px-4 py-2 rounded-full text-xs font-bold liquid-btn cursor-pointer">Videos</button>
           </div>
         </div>
 
@@ -667,6 +668,14 @@
             <span class="text-xs text-zinc-400">Direct links to live websites</span>
           </div>
           <div id="websitesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <div id="videosSectionWrap" class="space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="text-lg font-extrabold tracking-tight text-white">Created Videos</h3>
+            <span class="text-xs text-zinc-400">Tap to play</span>
+          </div>
+          <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
       </div>
     </section>
@@ -891,6 +900,33 @@
   </div>
 
   <!-- Toast Notification -->
+  
+  <!-- Zero-Lag Video Player Modal -->
+  <div id="videoModal" class="hidden fixed inset-0 z-[85] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="relative w-full max-w-4xl bg-zinc-950 text-white border border-white/15 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10">
+        <div class="min-w-0 pr-3">
+          <span id="vModalCat" class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400"></span>
+          <h3 id="vModalTitle" class="text-sm sm:text-base font-extrabold text-white truncate"></h3>
+        </div>
+        <button id="closeVideoModal" type="button" aria-label="Close video"
+          class="w-9 h-9 rounded-full liquid-btn flex items-center justify-center text-base font-bold text-white cursor-pointer shrink-0">
+          &times;
+        </button>
+      </div>
+      <div class="aspect-video w-full bg-black relative">
+        <iframe id="vModalFrame" src="" class="w-full h-full border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-zinc-950">
+        <p id="vModalDesc" class="text-xs text-zinc-400"></p>
+        <a id="vModalExtLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full liquid-btn text-[11px] font-bold uppercase tracking-wider">
+          Open Original &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 px-5 py-3 rounded-2xl bg-black text-white border border-white/20 text-xs font-bold shadow-xl"></div>
 
     <script>
@@ -918,6 +954,29 @@
 
       const FALLBACK_POSTER_IMG = makeSvgPoster('POSTER PREVIEW', 'Image unavailable', '00');
 
+      const DEFAULT_VIDEOS = [
+        {
+          id: 'vid-1',
+          title: 'Thaiba Garden — Campus Highlight Film',
+          category: 'Highlight Video',
+          duration: '01:45',
+          desc: 'Shot and edited highlight reel for Thaiba Garden Group of Institutions.',
+          videoUrl: '',
+          externalUrl: 'https://instagram.com/',
+          thumb: ''
+        },
+        {
+          id: 'vid-2',
+          title: 'Kuppayam 3.0 — Official Promo Teaser',
+          category: 'Promotional Edit',
+          duration: '00:55',
+          desc: 'Widescreen promotional video edited in CapCut with motion titles.',
+          videoUrl: '',
+          externalUrl: 'https://drive.google.com/',
+          thumb: ''
+        }
+      ];
+
       const DEFAULT_STATE = {
         hero: {
           role: 'Graphic Designer & Multimedia Creator',
@@ -932,6 +991,7 @@
           { id: 'pos-2', title: 'Social Media Graphics Series', category: 'Graphic Design', desc: 'High-contrast social media graphics from 20+ client poster deliveries.', image: makeSvgPoster('SOCIAL CAMPAIGN', 'Canva & PixelLab', '02') },
           { id: 'pos-3', title: 'AI Visual Poster Artwork', category: 'AI-Assisted Design', desc: 'AI-assisted visual artwork created for personal Instagram page.', image: makeSvgPoster('AI VISUAL SERIES', 'Instagram Page Visual', '03') }
         ],
+        videos: DEFAULT_VIDEOS.slice(),
         websites: [
           { id: 'web-1', title: 'SSF Tanur Division Sahityotsav-26', category: 'National Program Website', summary: 'Official event website built and deployed for the National Program.', url: 'https://varikkottilabdurehman-del.github.io/SSF-Tanur-Division%20Sahityotsav-26/' },
           { id: 'web-2', title: 'Muhammed Najib Portfolio & CV', category: 'Personal Portfolio Website', summary: 'Black-and-white interactive CV and works showcase hosted on Wix.', url: 'https://headless-rtrqqtssaqn-varikkottilabdureh-1412.wix-site-host.com' }
@@ -1010,6 +1070,7 @@
             languages: Array.isArray(p.languages) && p.languages.length ? p.languages : DEFAULT_LANGUAGES.slice(),
             posters: Array.isArray(p.posters) ? p.posters : DEFAULT_STATE.posters.slice(),
             websites: Array.isArray(p.websites) ? p.websites : DEFAULT_STATE.websites.slice(),
+            videos: Array.isArray(p.videos) ? p.videos : DEFAULT_VIDEOS.slice(),
             projects: Array.isArray(p.projects) ? p.projects : DEFAULT_PROJECTS.slice(),
             contact: { ...DEFAULT_CONTACT, ...(p.contact || {}) }
           };
@@ -1319,6 +1380,8 @@
       function renderWorks() {
         document.getElementById('postersSectionWrap').style.display = (worksFilter === 'all' || worksFilter === 'posters') ? 'block' : 'none';
         document.getElementById('websitesSectionWrap').style.display = (worksFilter === 'all' || worksFilter === 'websites') ? 'block' : 'none';
+        const vw = document.getElementById('videosSectionWrap');
+        if (vw) vw.style.display = (worksFilter === 'all' || worksFilter === 'videos') ? 'block' : 'none';
 
         const postersList = Array.isArray(state.posters) ? state.posters : [];
         const basePosters = [];
@@ -1362,6 +1425,79 @@
             </div>
           </article>
         `).join('');
+      }
+
+
+      function makeVideoCoverSvg(title, cat) {
+        const t = String(title || 'Video').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const c = String(cat || 'Video').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+          <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs>
+          <rect width="1280" height="720" fill="url(#vg)"/>
+          <circle cx="640" cy="360" r="220" fill="#ffffff" fill-opacity="0.03"/>
+          <rect x="44" y="44" width="1192" height="632" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+          <text x="80" y="605" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="40">${t}</text>
+          <text x="80" y="650" fill="#a1a1aa" font-family="sans-serif" font-weight="600" font-size="22" letter-spacing="3">${c.toUpperCase()}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      function extractDriveId(url) {
+        const s = String(url || '');
+        const m1 = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m1) return m1[1];
+        const m2 = s.match(/drive\.google\.com\/.*[?&]id=([a-zA-Z0-9_-]+)/);
+        return m2 ? m2[1] : '';
+      }
+
+      function getVideoEmbedUrl(raw) {
+        const u = normalizeExternalUrl(raw);
+        if (!u || u === '#') return '';
+        const driveId = extractDriveId(u);
+        if (driveId) return 'https://drive.google.com/file/d/' + driveId + '/preview';
+        const igMatch = u.match(/instagram\.com\/(reel|p|tv)\/([a-zA-Z0-9_-]+)/i);
+        if (igMatch) return 'https://www.instagram.com/' + igMatch[1].toLowerCase() + '/' + igMatch[2] + '/embed/';
+        const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+        if (ytMatch) return 'https://www.youtube-nocookie.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0';
+        return u;
+      }
+
+      function getVideoThumbUrl(v) {
+        if (v.thumb && v.thumb.trim()) return v.thumb.trim();
+        const driveId = extractDriveId(v.videoUrl);
+        if (driveId) return 'https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1200';
+        const ytMatch = String(v.videoUrl || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+        if (ytMatch) return 'https://img.youtube.com/vi/' + ytMatch[1] + '/hqdefault.jpg';
+        return makeVideoCoverSvg(v.title, v.category);
+      }
+
+      function renderVideos() {
+        const grid = document.getElementById('videosGrid');
+        if (!grid) return;
+        const list = Array.isArray(state.videos) ? state.videos : DEFAULT_VIDEOS;
+        grid.innerHTML = list.map((v) => {
+          const fallbackSvg = makeVideoCoverSvg(v.title, v.category);
+          const thumbSrc = getVideoThumbUrl(v);
+          return `
+            <article data-video-id="${escapeHtml(v.id)}" class="group rounded-2xl sm:rounded-3xl border border-white/15 bg-zinc-900 overflow-hidden hover:border-white/45 transition-all cursor-pointer">
+              <div class="aspect-video relative bg-black overflow-hidden">
+                <img src="${escapeHtml(thumbSrc)}" onerror="this.onerror=null;this.src='${fallbackSvg}';" alt="${escapeHtml(v.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                ${v.category ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-zinc-200">${escapeHtml(v.category)}</span>` : ''}
+                ${v.duration ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white">${escapeHtml(v.duration)}</span>` : ''}
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-14 h-14 rounded-full liquid-btn flex items-center justify-center text-white shadow-2xl group-hover:scale-110 transition-transform">
+                    <svg class="w-6 h-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <h4 class="text-base sm:text-lg font-extrabold text-white">${escapeHtml(v.title)}</h4>
+                <p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(v.desc)}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
       const projectsGrid = document.getElementById('projectsGrid');
@@ -1511,6 +1647,40 @@
         else { linkWrap.classList.add('hidden'); }
         projectModal.classList.remove('hidden');
       });
+
+
+      const vModal = document.getElementById('videoModal');
+      const vFrame = document.getElementById('vModalFrame');
+      const vGrid = document.getElementById('videosGrid');
+      if (vGrid && vModal) {
+        vGrid.addEventListener('click', (e) => {
+          const card = e.target.closest('[data-video-id]');
+          if (!card) return;
+          const vid = (state.videos || DEFAULT_VIDEOS).find((x) => x.id === card.dataset.videoId);
+          if (!vid) return;
+          const embed = getVideoEmbedUrl(vid.videoUrl);
+          const extHref = normalizeExternalUrl(vid.externalUrl || vid.videoUrl);
+          if (!embed && extHref && extHref !== '#') {
+            window.open(extHref, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          document.getElementById('vModalCat').textContent = vid.category || 'Video';
+          document.getElementById('vModalTitle').textContent = vid.title || 'Video';
+          document.getElementById('vModalDesc').textContent = vid.desc || '';
+          const ext = document.getElementById('vModalExtLink');
+          if (extHref && extHref !== '#') { ext.href = extHref; ext.classList.remove('hidden'); }
+          else { ext.classList.add('hidden'); }
+          vFrame.src = embed;
+          vModal.classList.remove('hidden');
+        });
+        function closeVModal() {
+          vModal.classList.add('hidden');
+          vFrame.src = '';
+        }
+        document.getElementById('closeVideoModal').addEventListener('click', closeVModal);
+        vModal.addEventListener('click', (e) => { if (e.target === vModal) closeVModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !vModal.classList.contains('hidden')) closeVModal(); });
+      }
 
       function closeModal() {
         projectModal.classList.add('hidden');
@@ -1785,6 +1955,7 @@
           languages: Array.isArray(remote.languages) && remote.languages.length ? remote.languages : state.languages,
           posters: Array.isArray(remote.posters) ? remote.posters : state.posters,
           websites: Array.isArray(remote.websites) ? remote.websites : state.websites,
+          videos: Array.isArray(remote.videos) ? remote.videos : state.videos,
           projects: Array.isArray(remote.projects) ? remote.projects : state.projects,
           contact: { ...DEFAULT_CONTACT, ...(remote.contact || {}) }
         };
@@ -1793,12 +1964,15 @@
         renderExperience();
         renderEducationAndSkills();
         renderWorks();
+        renderVideos();
         renderProjects();
       };
 
       renderHeroAndContact();
       renderExperience();
+      renderEducationAndSkills();
       renderWorks();
+      renderVideos();
       renderProjects();
       updateActiveSectionOnScroll();
       requestAnimationFrame(animateMagneticText);
